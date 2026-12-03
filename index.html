@@ -1,0 +1,426 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Trimmy Tones — Unisex Salon, Udhampur</title>
+<meta name="description" content="Trimmy Tones, Udhampur's unisex salon for hair, colour, grooming, skin, mehendi and bridal. Book your chair on WhatsApp.">
+<meta name="theme-color" content="#F7F0EA">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Bodoni+Moda:ital,opsz,wght@0,6..96,400..900;1,6..96,400..900&family=Instrument+Sans:wght@400;500;600&family=IBM+Plex+Mono:wght@400;500&family=Tiro+Devanagari+Hindi&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
+<script>document.documentElement.classList.add('js')</script>
+</head>
+<body>
+
+<div class="grain" aria-hidden="true"></div>
+
+<!-- PRELOADER: Window Zoom (the SVG is built in main.js to fit the screen) -->
+<div class="loader" id="loader" aria-hidden="true"></div>
+
+<!-- NAV: a magazine running header -->
+<header class="nav" id="nav">
+  <div class="nav-in">
+    <a href="#top" class="logo" data-link>Trimmy <em>Tones</em></a>
+    <span class="mono nav-issue">Unisex Salon &nbsp;·&nbsp; Udhampur, J&amp;K</span>
+    <div class="nav-right">
+      <span class="status mono" data-status><i></i><span>Open now</span></span>
+      <a href="#book" class="mono nav-book" data-link>Book a chair →</a>
+      <button class="burger" id="burger" aria-label="Open menu"><i></i><i></i></button>
+    </div>
+  </div>
+</header>
+<div class="mobile-menu" id="mobileMenu">
+  <span class="mono">Menu</span>
+  <a href="#services" data-link><span>Services</span></a>
+  <a href="#prices" data-link><span>Rate Card</span></a>
+  <a href="#bridal" data-link><span>Bridal Studio</span></a>
+  <a href="#lookbook" data-link><span>Our Work</span></a>
+  <a href="#book" data-link><span>Book a Chair</span></a>
+  <p class="mono" data-status><i></i><span>Open now</span></p>
+</div>
+
+<main id="top">
+
+<!-- ===================== COVER ===================== -->
+<section class="hero cover" id="hero">
+  <div class="cover-top hero-fade">
+    <span class="mono">Unisex Salon</span>
+    <span class="mono center">Hair · Skin · Grooming · Bridal</span>
+    <span class="mono right">Udhampur, J&amp;K</span>
+  </div>
+
+  <h1 class="masthead" aria-label="Trimmy Tones"><span class="line"><span>Trimmy <i>Tones</i></span></span></h1>
+
+  <div class="cover-grid">
+    <div class="cover-lines left hero-fade">
+      <a href="#bridal" class="cl" data-link>
+        <span class="mono pink">Bridal</span>
+        <h3>Bridal Season ’26</h3>
+        <p>Why Udhampur brides book their trial before November.</p>
+      </a>
+      <a href="#prices" class="cl" data-link data-tab="men">
+        <span class="mono">Men</span>
+        <h3>The ₹299 Combo</h3>
+        <p>Cut, beard and hot towel. The order every man in town knows.</p>
+      </a>
+      <p class="hindi">सुंदरता,<br>आपके अंदाज़ में।</p>
+    </div>
+
+    <figure class="cover-photo" id="heroArch">
+      <img src="images/bride-close.jpg" alt="Bride with traditional jewellery and bridal makeup">
+    </figure>
+
+    <div class="cover-lines right hero-fade">
+      <a href="#prices" class="cl" data-link data-tab="women">
+        <span class="mono">Hair</span>
+        <h3>Keratin that lasts</h3>
+        <p>Four months frizz-free, honestly priced.</p>
+      </a>
+      <figure class="inset hero-pop" data-depth="1.4">
+        <img src="images/men-fade.jpg" alt="Man with a sharp low fade haircut and trimmed beard">
+        <figcaption class="mono">Men’s grooming — the low fade</figcaption>
+      </figure>
+    </div>
+
+    <a href="#prices" class="sticker hero-pop" data-link data-depth="-1.2">
+      <span>Haircuts</span><b>₹199</b><span>onwards</span>
+    </a>
+  </div>
+
+  <div class="cover-foot hero-fade">
+    <span class="mono">Scroll to explore ↓</span>
+    <span></span>
+    <span class="mono right">Open 7 days · 10 AM – 8:30 PM</span>
+  </div>
+</section>
+
+<!-- TICKER -->
+<div class="ticker" aria-hidden="true">
+  <div class="ticker-track" id="marquee">
+    <div><span>Now booking: Wedding Season 2026</span><b>✦</b><span>Walk-ins welcome</span><b>✦</b><span>Open 7 days</span><b>✦</b><span>Men · Women · Brides · Grooms</span><b>✦</b><span>Book on WhatsApp</span><b>✦</b></div>
+    <div><span>Now booking: Wedding Season 2026</span><b>✦</b><span>Walk-ins welcome</span><b>✦</b><span>Open 7 days</span><b>✦</b><span>Men · Women · Brides · Grooms</span><b>✦</b><span>Book on WhatsApp</span><b>✦</b></div>
+  </div>
+</div>
+
+<!-- ===================== EDITOR'S LETTER ===================== -->
+<section class="letter">
+  <div class="wrap letter-grid">
+    <figure class="letter-photo">
+      <div class="img-reveal"><img src="images/interior-pink.jpg" alt="Pink salon chairs inside the studio" data-parallax></div>
+      <figcaption class="mono">The studio — Main Market, Udhampur</figcaption>
+    </figure>
+    <div class="letter-body">
+      <span class="mono">From the founder</span>
+      <h2 class="h2"><span class="line"><span>Dear <i>Udhampur,</i></span></span></h2>
+      <div class="cols reveal-up">
+        <p class="dropcap">When we opened Trimmy Tones, we wanted one simple thing: a salon where a groom and a bride, a schoolboy and his grandmother could all walk in and get the same care, in the same chair.</p>
+        <p>We painted the walls pink, filled the room with flowers and made a few promises. Fresh towels for everyone. Prices told before the scissors come out. And no selling you a treatment you don’t need. This website is our menu, our portfolio and our invitation. Come in and sit down.</p>
+      </div>
+      <div class="sign reveal-up">
+        <svg viewBox="0 0 220 60" aria-hidden="true"><path d="M8 42c18-26 30-30 34-20s-10 26-2 24 22-34 30-30-8 28 2 26 18-22 26-20 0 18 8 16 22-14 34-14 26 6 40 2" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>
+        <span class="mono">Founder, Trimmy Tones</span>
+      </div>
+    </div>
+  </div>
+  <div class="wrap">
+    <p class="pullquote" id="manifesto">“We tell you the price before we pick up the scissors. Every time, for everyone.”</p>
+  </div>
+</section>
+
+<!-- ===================== CONTENTS ===================== -->
+<section class="contents" id="services">
+  <div class="wrap">
+    <div class="sec-head">
+      <h2 class="h2"><span class="line"><span>Our <i>Services</i></span></span></h2>
+      <p class="reveal-up">Everything under one roof. Tap any service to see its prices.</p>
+    </div>
+    <div class="sv-list" id="svList">
+      <a href="#prices" class="sv reveal-up" data-link data-img="0" data-tab="women"><span class="n">01</span><h3>Hair, Cut &amp; <i>Colour</i></h3><span class="desc">Cuts · global colour · balayage · keratin</span><span class="pg mono">View →</span></a>
+      <a href="#prices" class="sv reveal-up" data-link data-img="1" data-tab="men"><span class="n">02</span><h3>The Men’s <i>Chair</i></h3><span class="desc">Fades · beard sculpting · hot towel</span><span class="pg mono">View →</span></a>
+      <a href="#bridal" class="sv reveal-up" data-link data-img="2"><span class="n">03</span><h3>The Bridal <i>Studio</i></h3><span class="desc">HD · airbrush · draping · pre-bridal</span><span class="pg mono">View →</span></a>
+      <a href="#prices" class="sv reveal-up" data-link data-img="3" data-tab="bridal"><span class="n">04</span><h3>Mehendi <i>Hours</i></h3><span class="desc">Bridal hands · family &amp; guests</span><span class="pg mono">View →</span></a>
+      <a href="#prices" class="sv reveal-up" data-link data-img="4" data-tab="skin"><span class="n">05</span><h3>Skin &amp; <i>Glow</i></h3><span class="desc">Cleanups · facials · de-tan</span><span class="pg mono">View →</span></a>
+      <a href="#prices" class="sv reveal-up" data-link data-img="5" data-tab="skin"><span class="n">06</span><h3>Nails, <i>Done Right</i></h3><span class="desc">Gel · extensions · nail art</span><span class="pg mono">View →</span></a>
+    </div>
+  </div>
+  <div class="hover-img" id="hoverImg" aria-hidden="true">
+    <img src="images/woman-hair.jpg" alt="">
+    <img src="images/barber-pink.jpg" alt="">
+    <img src="images/bride-pink.jpg" alt="">
+    <img src="images/mehendi-hand.jpg" alt="">
+    <img src="images/woman-skin.jpg" alt="">
+    <img src="images/nails.jpg" alt="">
+  </div>
+</section>
+
+<!-- ===================== RATE CARD ===================== -->
+<section class="rates" id="prices">
+  <div class="wrap rates-grid">
+    <div class="paper" id="rateCard">
+      <div class="paper-head">
+        <span class="mono">Trimmy Tones · Udhampur</span>
+        <span class="mono">Prices 2026</span>
+      </div>
+      <h2 class="paper-title">Rate Card <span class="hindi">रेट कार्ड</span></h2>
+
+      <div class="tabs" id="tabs">
+        <span class="tab-pill" id="tabPill"></span>
+        <button class="tab active" data-t="women">Her</button>
+        <button class="tab" data-t="men">Him</button>
+        <button class="tab" data-t="skin">Skin &amp; Nails</button>
+        <button class="tab" data-t="bridal">Bridal</button>
+      </div>
+
+      <div class="menu active" id="menu-women">
+        <div class="item"><div><h4>Haircut &amp; Blow-dry</h4><small>Consultation, wash, cut, finish</small></div><span class="dots"></span><span class="price">499</span></div>
+        <div class="item"><div><h4>Global Hair Colour</h4><small>Ammonia-free on request</small></div><span class="dots"></span><span class="price">1,999</span></div>
+        <div class="item"><div><h4>Highlights / Balayage</h4><small>Depends on length</small></div><span class="dots"></span><span class="price">2,499+</span></div>
+        <div class="item"><div><h4>Keratin / Smoothening</h4><small>Up to four months</small></div><span class="dots"></span><span class="price">3,499+</span></div>
+        <div class="item"><div><h4>Hair Spa</h4><small>Deep conditioning ritual</small></div><span class="dots"></span><span class="price">899</span></div>
+        <div class="item"><div><h4>Threading &amp; Waxing</h4><small>Brows, upper lip, arms</small></div><span class="dots"></span><span class="price">49+</span></div>
+      </div>
+      <div class="menu" id="menu-men">
+        <div class="item"><div><h4>Haircut</h4><small>Classic, fade or textured</small></div><span class="dots"></span><span class="price">199</span></div>
+        <div class="item"><div><h4>Beard Trim &amp; Shape</h4><small>Line-up with hot towel</small></div><span class="dots"></span><span class="price">149</span></div>
+        <div class="item"><div><h4>The ₹299 Combo</h4><small>Cut + beard + hot towel</small></div><span class="dots"></span><span class="price">299</span></div>
+        <div class="item"><div><h4>Hair Colour</h4><small>Natural or fashion shades</small></div><span class="dots"></span><span class="price">699+</span></div>
+        <div class="item"><div><h4>Head Massage</h4><small>20 minutes, your choice of oil</small></div><span class="dots"></span><span class="price">249</span></div>
+        <div class="item"><div><h4>Groom Package</h4><small>Facial, cut, beard, styling</small></div><span class="dots"></span><span class="price">2,999</span></div>
+      </div>
+      <div class="menu" id="menu-skin">
+        <div class="item"><div><h4>Cleanup</h4><small>Quick refresh</small></div><span class="dots"></span><span class="price">599</span></div>
+        <div class="item"><div><h4>Signature Facial</h4><small>For every skin type</small></div><span class="dots"></span><span class="price">1,299</span></div>
+        <div class="item"><div><h4>De-Tan Pack</h4><small>Face and neck</small></div><span class="dots"></span><span class="price">499</span></div>
+        <div class="item"><div><h4>Manicure &amp; Pedicure</h4><small>Classic or spa</small></div><span class="dots"></span><span class="price">799+</span></div>
+        <div class="item"><div><h4>Gel Nails &amp; Art</h4><small>Extensions and designs</small></div><span class="dots"></span><span class="price">699+</span></div>
+        <div class="item"><div><h4>Body Polishing</h4><small>Full-body scrub and glow</small></div><span class="dots"></span><span class="price">2,499</span></div>
+      </div>
+      <div class="menu" id="menu-bridal">
+        <div class="item"><div><h4>Bridal HD Makeup</h4><small>Hair and draping included</small></div><span class="dots"></span><span class="price">14,999</span></div>
+        <div class="item"><div><h4>Airbrush Bridal</h4><small>Long-wear, camera-ready</small></div><span class="dots"></span><span class="price">19,999</span></div>
+        <div class="item"><div><h4>Engagement / Reception</h4><small>Makeup and hair</small></div><span class="dots"></span><span class="price">7,999</span></div>
+        <div class="item"><div><h4>Pre-Bridal Package</h4><small>Facials, spa, polishing, waxing</small></div><span class="dots"></span><span class="price">9,999</span></div>
+        <div class="item"><div><h4>Bridal Mehendi</h4><small>Full hands and feet</small></div><span class="dots"></span><span class="price">4,999</span></div>
+        <div class="item"><div><h4>Guest Mehendi</h4><small>Per person, both hands</small></div><span class="dots"></span><span class="price">499</span></div>
+      </div>
+
+      <div class="paper-foot">
+        <span class="mono">All prices in ₹ · Premium products included</span>
+        <svg class="stamp" viewBox="0 0 120 120" aria-hidden="true">
+          <defs><path id="stampC" d="M60,60 m-44,0 a44,44 0 1,1 88,0 a44,44 0 1,1 -88,0"/></defs>
+          <circle cx="60" cy="60" r="56" fill="none" stroke="currentColor" stroke-width="1.5"/>
+          <circle cx="60" cy="60" r="32" fill="none" stroke="currentColor" stroke-width="1"/>
+          <text font-family="IBM Plex Mono" font-size="9.6" letter-spacing="2"><textPath href="#stampC" textLength="272">HONEST PRICES · NO HIDDEN CHARGES ·</textPath></text>
+          <text x="60" y="66" text-anchor="middle" font-family="Bodoni Moda" font-style="italic" font-size="20">₹</text>
+        </svg>
+      </div>
+    </div>
+
+    <aside class="rates-side">
+      <figure>
+        <div class="img-reveal"><img src="images/barber-pink.jpg" alt="Barber styling a client's hair" data-parallax></div>
+        <figcaption class="mono">The Men’s Chair — fades from ₹199</figcaption>
+      </figure>
+      <div class="note reveal-up">
+        <span class="mono pink">Good to know</span>
+        <p>First visit? Ask for a free 5-minute consultation. We’ll tell you what your hair actually needs, even if that’s nothing at all.</p>
+      </div>
+    </aside>
+  </div>
+</section>
+
+<!-- ===================== BRIDAL FEATURE ===================== -->
+<section class="feature" id="bridal">
+  <div class="wrap feature-grid">
+    <figure class="feature-photo">
+      <div class="img-reveal"><img src="images/bride-red.jpg" alt="Bride in a red and gold lehenga" data-parallax></div>
+      <figure class="feature-inset"><img src="images/mehendi-bride.jpg" alt="Bridal mehendi on hands"></figure>
+    </figure>
+    <div class="feature-body">
+      <span class="mono pink">Bridal Studio</span>
+      <h2 class="h2"><span class="line"><span>Your bridal</span></span><span class="line"><span><i>journey</i></span></span></h2>
+      <p class="deck reveal-up">A wedding look isn’t one appointment, it’s a month. Here’s how we plan it with every bride who sits in our chair.</p>
+      <ol class="timeline">
+        <li class="reveal-up"><span class="when mono">30 days before</span><span class="what">Skin-prep facial and hair spa begin. We map your skin and set a routine.</span></li>
+        <li class="reveal-up"><span class="when mono">15 days before</span><span class="what">Trial look. Makeup, hairstyle and dupatta setting, photographed in daylight.</span></li>
+        <li class="reveal-up"><span class="when mono">7 days before</span><span class="what">Pre-bridal polish: body glow, waxing, threading and nails.</span></li>
+        <li class="reveal-up"><span class="when mono">2 days before</span><span class="what">Mehendi for the bride, with guest artists for the family.</span></li>
+        <li class="reveal-up"><span class="when mono">The day</span><span class="what">HD or airbrush makeup, draping and a touch-up kit that goes with you.</span></li>
+      </ol>
+      <div class="feature-cta reveal-up">
+        <a href="#book" class="btn btn-light" data-link data-magnetic>Book a bridal trial →</a>
+        <span class="mono">From ₹14,999 · Limited dates each month</span>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ===================== STREET STYLE (horizontal) ===================== -->
+<section class="lookbook" id="lookbook">
+  <div class="lookbook-pin">
+    <div class="wrap lb-head">
+      <div>
+        <span class="mono">Our Work</span>
+        <h2 class="h2"><span class="line"><span>Seen in <i>Udhampur</i></span></span></h2>
+      </div>
+      <div class="lb-progress"><i id="lbBar"></i></div>
+    </div>
+    <div class="lb-track" id="lbTrack">
+      <figure class="lb-card"><img src="images/men-fade.jpg" alt="Low fade haircut"><figcaption><span class="mono">Look 01</span><b>The Low Fade</b></figcaption></figure>
+      <figure class="lb-card"><img src="images/bride-pink.jpg" alt="Bride in pink lehenga"><figcaption><span class="mono">Look 02</span><b>Rani Pink Bride</b></figcaption></figure>
+      <figure class="lb-card"><img src="images/mehendi-hand.jpg" alt="Mehendi design on hand"><figcaption><span class="mono">Look 03</span><b>Mehendi, Full Hand</b></figcaption></figure>
+      <figure class="lb-card"><img src="images/woman-hair.jpg" alt="Long natural hair"><figcaption><span class="mono">Look 04</span><b>Long &amp; Loose</b></figcaption></figure>
+      <figure class="lb-card"><img src="images/men-beard.jpg" alt="Shaped full beard"><figcaption><span class="mono">Look 05</span><b>Full Beard, Sharp Line</b></figcaption></figure>
+      <figure class="lb-card"><img src="images/bride-smile.jpg" alt="Smiling bride"><figcaption><span class="mono">Look 06</span><b>Reception Glow</b></figcaption></figure>
+      <figure class="lb-card"><img src="images/saree.jpg" alt="Woman in silk saree with gold jewellery"><figcaption><span class="mono">Look 07</span><b>Festive Silk</b></figcaption></figure>
+      <div class="lb-card end"><div><span class="mono">Look 08</span><h3>Yours,<br><i>next.</i></h3><a href="#book" class="btn btn-light" data-link data-magnetic>Book a chair →</a></div></div>
+    </div>
+  </div>
+</section>
+
+<!-- ===================== MEET THE HANDS ===================== -->
+<section class="team" id="team">
+  <div class="wrap">
+    <div class="sec-head">
+      <h2 class="h2"><span class="line"><span>Meet the <i>hands</i></span></span></h2>
+      <p class="reveal-up">The people behind the chair. Ask for them by speciality when you book.</p>
+    </div>
+    <div class="team-grid">
+      <article class="member reveal-up"><div class="m-photo"><img src="images/barber-cut.jpg" alt="Barber at work"></div><span class="mono">01 · The Barber</span><h3>Fades &amp; beards</h3><p>Skin fades, beard sculpting, hot-towel finish.</p></article>
+      <article class="member reveal-up"><div class="m-photo"><img src="images/bride-smile.jpg" alt="Bridal makeup result"></div><span class="mono">02 · Bridal Artist</span><h3>HD &amp; airbrush</h3><p>Bridal, engagement and party looks that last all night.</p></article>
+      <article class="member reveal-up"><div class="m-photo"><img src="images/mehendi-apply.jpg" alt="Mehendi being applied"></div><span class="mono">03 · Mehendi Artist</span><h3>Bridal mehendi</h3><p>Arabic, Rajasthani and portrait designs.</p></article>
+      <article class="member reveal-up"><div class="m-photo"><img src="images/woman-skin.jpg" alt="Glowing skin portrait"></div><span class="mono">04 · Skin Expert</span><h3>Facials &amp; glow</h3><p>Cleanups, de-tan and pre-bridal skin plans.</p></article>
+    </div>
+  </div>
+</section>
+
+<!-- ===================== HOUSE RULES ===================== -->
+<section class="rules">
+  <div class="wrap rules-grid">
+    <div class="rules-head">
+      <span class="mono">Our Promise</span>
+      <h2 class="h2"><span class="line"><span>House</span></span><span class="line"><span><i>Rules</i></span></span></h2>
+    </div>
+    <ol class="rules-list">
+      <li class="reveal-up"><span class="n">01</span><p>A fresh towel and sterilised tools for every client. <i>No exceptions.</i></p></li>
+      <li class="reveal-up"><span class="n">02</span><p>You hear the price <i>before</i> we start, not after.</p></li>
+      <li class="reveal-up"><span class="n">03</span><p>No upselling. If you don’t need keratin, <i>we’ll tell you.</i></p></li>
+      <li class="reveal-up"><span class="n">04</span><p>Men and women, <i>same care,</i> same chair.</p></li>
+      <li class="reveal-up"><span class="n">05</span><p>Running late? We’ll message you on WhatsApp. <i>Your time matters.</i></p></li>
+    </ol>
+  </div>
+</section>
+
+<!-- ===================== LETTERS ===================== -->
+<section class="letters" id="reviews">
+  <div class="wrap">
+    <div class="sec-head">
+      <h2 class="h2"><span class="line"><span>What clients <i>say</i></span></span></h2>
+      <p class="reveal-up">A few words from people who sat in our chair. <span class="sample">Sample reviews</span></p>
+    </div>
+    <div class="letters-grid">
+      <blockquote class="clip"><span class="mono">Keratin</span><p>It’s been three months and my hair still behaves. My mother has booked hers now.</p><cite>— Priya S., Udhampur</cite></blockquote>
+      <blockquote class="clip"><span class="mono">The ₹299 combo</span><p>Sharp fade, proper hot towel, and they actually listened. Haven’t gone anywhere else since.</p><cite>— Rohit K., Udhampur</cite></blockquote>
+      <blockquote class="clip"><span class="mono">Bridal</span><p>The trial a fortnight before took all my stress away. On the day, I looked exactly like I’d hoped.</p><cite>— Anjali M., Udhampur</cite></blockquote>
+    </div>
+  </div>
+</section>
+
+<!-- ===================== BOOKING TOKEN ===================== -->
+<section class="book" id="book">
+  <div class="wrap book-grid">
+    <div class="book-info">
+      <span class="mono">Visit Us</span>
+      <h2 class="h2"><span class="line"><span>Reserve</span></span><span class="line"><span><i>your chair</i></span></span></h2>
+      <p class="reveal-up">Fill in your token and WhatsApp opens with everything already written. Or simply walk in.</p>
+      <dl class="info reveal-up">
+        <div><dt class="mono">Address</dt><dd>Main Market, Udhampur, J&amp;K 182101</dd></div>
+        <div><dt class="mono">Hours</dt><dd>Every day, 10 AM – 8:30 PM <span class="status mono" data-status><i></i><span>Open now</span></span></dd></div>
+        <div><dt class="mono">Call</dt><dd>+91 98XXX XXXXX</dd></div>
+      </dl>
+      <!-- EDIT: replace the link with the salon's own Google Maps link -->
+      <a class="map reveal-up" href="https://www.google.com/maps/search/?api=1&query=Main+Market+Udhampur+Jammu+and+Kashmir" target="_blank" rel="noopener">
+        <svg class="map-art" viewBox="0 0 400 200" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
+          <path d="M-10 150 C 80 120, 120 160, 210 110 S 340 60, 420 80" fill="none" stroke="currentColor" stroke-width="10" opacity=".14"/>
+          <path d="M60 -10 C 90 60, 70 120, 130 210" fill="none" stroke="currentColor" stroke-width="6" opacity=".12"/>
+          <path d="M260 -10 C 250 70, 300 130, 280 210" fill="none" stroke="currentColor" stroke-width="6" opacity=".12"/>
+          <path d="M-10 60 L 420 40" fill="none" stroke="currentColor" stroke-width="3" opacity=".1"/>
+        </svg>
+        <span class="pin" aria-hidden="true"></span>
+        <span class="map-label"><span class="mono">Main Market, Udhampur</span><b>Open in Google Maps ↗</b></span>
+      </a>
+    </div>
+
+    <form id="bookForm" class="token reveal-up" novalidate>
+      <div class="stub">
+        <span class="mono">Token</span>
+        <b id="tokenNo">0427</b>
+        <span class="mono">Trimmy Tones</span>
+      </div>
+      <div class="token-body">
+        <h3>Appointment slip</h3>
+        <div class="field"><input id="fName" placeholder=" " required autocomplete="name"><label for="fName">Your name</label></div>
+        <div class="chips" role="radiogroup" aria-label="Booking for">
+          <label class="chip"><input type="radio" name="for" value="Her" checked><span>Her</span></label>
+          <label class="chip"><input type="radio" name="for" value="Him"><span>Him</span></label>
+          <label class="chip"><input type="radio" name="for" value="Couple"><span>Couple</span></label>
+          <label class="chip"><input type="radio" name="for" value="Bride"><span>Bride</span></label>
+        </div>
+        <div class="field sel fixed">
+          <select id="fService">
+            <option>Haircut &amp; Styling</option><option>Hair Colour</option><option>Keratin / Smoothening</option>
+            <option>The ₹299 Combo</option><option>Beard Grooming</option><option>Facial / Cleanup</option><option>Nails</option>
+            <option>Mehendi</option><option>Bridal Trial</option><option>Bridal / Party Makeup</option><option>Other</option>
+          </select><label for="fService">Service</label>
+        </div>
+        <div class="row2">
+          <div class="field fixed"><input type="date" id="fDate" required><label for="fDate">Date</label></div>
+          <div class="field sel fixed"><select id="fTime"><option>Morning (10–1)</option><option>Afternoon (1–5)</option><option>Evening (5–8:30)</option></select><label for="fTime">Time</label></div>
+        </div>
+        <button class="btn btn-dark" type="submit" data-magnetic>Send on WhatsApp →</button>
+      </div>
+      <div class="sent" id="sent" aria-live="polite">
+        <span class="mono">Your slip is ready</span>
+        <h3>One tap to send.</h3>
+        <p>WhatsApp opens with your booking already written. Hit send and we’ll confirm your chair.</p>
+        <a class="btn btn-light" id="waGo" href="#" target="_blank" rel="noopener">Open WhatsApp →</a>
+        <button type="button" class="mono edit-slip" id="editSlip">← Edit details</button>
+      </div>
+    </form>
+  </div>
+</section>
+
+</main>
+
+<!-- ===================== BACK COVER ===================== -->
+<footer>
+  <div class="wrap">
+    <div class="foot-top">
+      <p class="foot-line">Ready for a <i>new look?</i><br>We saved you a chair.</p>
+      <div class="foot-cols">
+        <div><h5 class="mono">Explore</h5><ul><li><a href="#services" data-link>Services</a></li><li><a href="#prices" data-link>Rate Card</a></li><li><a href="#bridal" data-link>Bridal</a></li><li><a href="#book" data-link>Book</a></li></ul></div>
+        <div><h5 class="mono">Follow</h5><ul><li><a href="#">Instagram</a></li><li><a href="#">Facebook</a></li><li><a href="#">Google Reviews</a></li></ul></div>
+        <div><h5 class="mono">Hours</h5><ul><li>Every day</li><li>10 AM – 8:30 PM</li></ul></div>
+      </div>
+    </div>
+    <div class="mega" id="mega" aria-label="Trimmy Tones"></div>
+    <div class="foot-bottom mono">
+      <span>© 2026 Trimmy Tones, Udhampur</span>
+      <span>Design preview · prices, photos and reviews are samples</span>
+      <a href="#top" data-link>Back to top ↑</a>
+    </div>
+  </div>
+</footer>
+
+<a class="wa" id="waFab" href="#" target="_blank" rel="noopener" aria-label="Chat on WhatsApp">
+  <svg viewBox="0 0 32 32"><path d="M16 3C9 3 3.3 8.6 3.3 15.6c0 2.2.6 4.4 1.7 6.3L3 29l7.3-1.9c1.8 1 3.8 1.5 5.8 1.5 7 0 12.7-5.7 12.7-12.6S23 3 16 3zm0 23.1c-1.9 0-3.7-.5-5.3-1.5l-.4-.2-4.3 1.1 1.2-4.2-.3-.4c-1.1-1.7-1.6-3.6-1.6-5.5 0-5.8 4.7-10.5 10.6-10.5 5.8 0 10.5 4.7 10.5 10.5S21.8 26.1 16 26.1zm5.8-7.9c-.3-.2-1.9-.9-2.2-1-.3-.1-.5-.2-.7.2-.2.3-.8 1-1 1.2-.2.2-.4.2-.7.1-.3-.2-1.3-.5-2.6-1.6-1-.9-1.6-1.9-1.8-2.2-.2-.3 0-.5.1-.7l.5-.6c.2-.2.2-.3.3-.6.1-.2 0-.4 0-.6l-1-2.4c-.3-.6-.5-.5-.7-.5h-.6c-.2 0-.6.1-.9.4-.3.3-1.2 1.1-1.2 2.8s1.2 3.2 1.4 3.5c.2.2 2.4 3.6 5.7 5 .8.4 1.4.6 1.9.7.8.3 1.5.2 2.1.1.6-.1 1.9-.8 2.2-1.5.3-.7.3-1.4.2-1.5-.1-.2-.3-.3-.6-.4z"/></svg>
+</a>
+
+<script src="vendor/gsap.min.js"></script>
+<script src="vendor/ScrollTrigger.min.js"></script>
+<script src="vendor/lenis.min.js"></script>
+<script src="main.js"></script>
+</body>
+</html>
