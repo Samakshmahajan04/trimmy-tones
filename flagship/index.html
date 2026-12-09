@@ -1,0 +1,184 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Trimy Tomees · Luxury Unisex Salon, Udhampur</title>
+<meta name="description" content="Trimy Tomees, luxury unisex salon in Udhampur. Your signature look, our luxury touch.">
+<meta name="theme-color" content="#F6D5DE">
+<link rel="icon" href="logo/trimy-tomees-monogram.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Josefin+Sans:wght@200;300;400;600&family=Pinyon+Script&family=Figtree:wght@400;500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
+</head>
+<body class="is-intro">
+
+<!-- 3D layer: petals + blossom arch -->
+<canvas id="gl" aria-hidden="true"></canvas>
+
+<!-- Opening -->
+<div class="intro" id="intro" aria-hidden="true">
+  <p class="intro-name"><span>Trimy Tomees</span></p>
+  <button class="skip" id="skip" type="button">Skip intro</button>
+</div>
+
+<header class="nav" id="nav">
+  <a href="#top" class="nav-mark" aria-label="Trimy Tomees home">
+    <svg viewBox="0 0 400 300" aria-hidden="true"><use href="#tt"/></svg>
+  </a>
+  <nav class="nav-links" aria-label="Main">
+    <a href="#inside">The salon</a>
+    <a href="#menu">Menu</a>
+    <a href="#signature">Bridal</a>
+    <a href="#visit">Visit</a>
+  </nav>
+  <a class="btn btn-small" data-wa="Hi Trimy Tomees, I'd like to book an appointment." target="_blank" rel="noopener">Book</a>
+</header>
+
+<main id="top">
+
+  <!-- HERO: the reception wall, framed by a living blossom arch -->
+  <section class="hero" id="hero">
+    <div class="hero-pin">
+      <div class="wall" id="wall">
+        <div class="wall-grain"></div>
+        <h1 class="wordmark" id="wordmark" aria-label="Trimy Tomees">
+          <span class="wm-letters">Trimy&ensp;Tomees</span>
+        </h1>
+        <p class="tagline" id="tagline">Your Signature Look, Our Luxury Touch</p>
+      </div>
+      <div class="hero-foot">
+        <p>Luxury unisex salon in Udhampur</p>
+        <div class="hero-ctas">
+          <a class="btn" data-wa="Hi Trimy Tomees, I'd like to book an appointment." target="_blank" rel="noopener">Book on WhatsApp</a>
+          <a class="btn btn-ghost" href="#menu">See the menu</a>
+        </div>
+      </div>
+      <p class="step-in" id="stepIn" aria-hidden="true">Step inside</p>
+      <p class="hero-hint" id="hint">Scroll to walk through the arch</p>
+    </div>
+  </section>
+
+  <!-- INSIDE: real photos, arch-framed, horizontal walk -->
+  <section class="inside" id="inside">
+    <div class="inside-pin">
+      <div class="inside-intro">
+        <h2>The room you'll sit in</h2>
+        <p>Baby-pink chairs, a blossom arch at the door and gold on walnut at the desk. Every photo here is our own salon.</p>
+      </div>
+      <div class="track" id="track">
+        <figure class="arch-frame"><div class="arch-img"><img src="../client/IMG_5613.jpg" alt="Reception desk with gold Trimy Tomees lettering on a walnut wall"></div><figcaption>The front desk</figcaption></figure>
+        <figure class="arch-frame tall"><div class="arch-img"><img src="../client/IMG_5615.jpg" alt="Pink blossom arch around the doorway to the styling floor"></div><figcaption>The blossom doorway</figcaption></figure>
+        <figure class="arch-frame"><div class="arch-img"><img src="../client/IMG_5612.jpg" alt="Blossom arch beside the pink reception counter and velvet chair"></div><figcaption>Where you wait</figcaption></figure>
+        <figure class="arch-frame tall"><div class="arch-img"><img src="../client/IMG_5614.jpg" alt="Line drawing of a woman painted inside an arch on the salon wall"></div><figcaption>Our wall portrait</figcaption></figure>
+        <figure class="arch-frame"><div class="arch-img"><img src="../client/IMG_5617.jpg" alt="White paper rose wall leading to the pedicure and spa corner"></div><figcaption>The spa corner</figcaption></figure>
+      </div>
+    </div>
+  </section>
+
+  <!-- MENU -->
+  <section class="menu" id="menu">
+    <div class="menu-head">
+      <h2>The menu</h2>
+      <p>Pick a section. Prices are the starting rate; we'll confirm yours before we begin.</p>
+    </div>
+    <div class="menu-body">
+      <div class="menu-tabs" role="tablist" id="menuTabs"></div>
+      <div class="menu-card">
+        <div class="menu-arch"><img id="menuImg" src="" alt=""></div>
+        <div class="menu-list" id="menuList" role="tabpanel" aria-live="polite"></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- PAPER ROSE WALL: light follows your cursor -->
+  <section class="roses" id="roses">
+    <svg class="rosewall" id="rosewall" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
+      <defs>
+        <filter id="paper" x="0" y="0" width="100%" height="100%" color-interpolation-filters="sRGB">
+          <feColorMatrix in="SourceGraphic" type="matrix" values="0 0 0 0 0  0 0 0 0 0  0 0 0 0 0  .33 .33 .33 0 0" result="h"/>
+          <feGaussianBlur in="h" stdDeviation="1.4" result="hb"/>
+          <feDiffuseLighting in="hb" surfaceScale="7" diffuseConstant="1.25" lighting-color="#FFF6F8" result="lit">
+            <feDistantLight id="sun" azimuth="225" elevation="62"/>
+          </feDiffuseLighting>
+          <feColorMatrix in="lit" type="matrix" values="1.16 0 0 0 .03  0 1.08 0 0 0  0 0 1.1 0 .02  0 0 0 1 0"/>
+        </filter>
+      </defs>
+      <g filter="url(#paper)" id="roseGroup"></g>
+    </svg>
+    <div class="roses-copy">
+      <h2>Made for everyone who walks in</h2>
+      <ul class="promises">
+        <li><strong>Unisex, one roof.</strong> Brides, grooms, students and grandmothers, same care.</li>
+        <li><strong>Price first.</strong> You hear the cost before anything begins.</li>
+        <li><strong>Clean every time.</strong> Fresh towel and sterilised tools for each client.</li>
+        <li><strong>Honest advice.</strong> If your hair doesn't need a treatment, we'll say so.</li>
+      </ul>
+      <p class="roses-hint">Move across the wall to light the roses.</p>
+    </div>
+  </section>
+
+  <!-- SIGNATURE: line portrait draws itself -->
+  <section class="signature" id="signature">
+    <div class="sig-art">
+      <svg viewBox="0 0 300 400" id="portrait" aria-hidden="true">
+        <path class="ln" d="M190 395 C185 350 190 322 200 302 C228 270 240 205 222 152 C214 112 232 82 210 66 C190 51 160 61 165 86 C170 106 200 101 205 80 C210 60 182 44 158 58 C130 76 104 108 100 150 C98 165 96 175 92 186 C88 200 80 210 78 222 C82 226 88 227 92 229 C90 236 86 240 90 244 C86 249 88 254 94 257 C92 270 96 280 108 285 C125 291 135 302 138 330 C140 360 136 380 130 398"/>
+        <path class="ln" d="M104 168 C112 162 124 163 131 169"/>
+        <path class="ln" d="M107 182 C114 177 122 178 127 183"/>
+        <path class="ln" d="M150 112 C172 142 178 200 166 252 C160 278 168 300 182 316"/>
+        <path class="ln" d="M120 300 C150 330 210 335 250 320"/>
+        <circle class="ln dot" cx="132" cy="250" r="3"/>
+      </svg>
+    </div>
+    <div class="sig-copy">
+      <p class="script">Your signature look</p>
+      <h2>Bridal and occasion looks, planned with you</h2>
+      <p>A wedding look isn't one appointment. We start with a trial, plan skin and hair in the weeks before, and finish on the day with makeup that lasts until the last photo.</p>
+      <ol class="steps">
+        <li><b>Trial</b><span>About a month before. We try two looks on you.</span></li>
+        <li><b>Prep</b><span>Facials, hair care and mehendi booked around your dates.</span></li>
+        <li><b>The day</b><span>HD or airbrush makeup, draping and hair, done calmly.</span></li>
+      </ol>
+      <a class="btn" data-wa="Hi Trimy Tomees, I'd like to book a bridal trial." target="_blank" rel="noopener">Book a bridal trial</a>
+    </div>
+  </section>
+
+  <!-- VISIT -->
+  <section class="visit" id="visit">
+    <div class="visit-mark"><svg viewBox="0 0 400 300" aria-hidden="true"><use href="#tt"/></svg></div>
+    <h2>Book your chair</h2>
+    <p class="script big">Our luxury touch</p>
+    <p class="visit-copy">Send the service and a time on WhatsApp. We reply within the hour during opening hours.</p>
+    <div class="hero-ctas center">
+      <a class="btn" data-wa="Hi Trimy Tomees, I'd like to book an appointment." target="_blank" rel="noopener">Book on WhatsApp</a>
+      <a class="btn btn-ghost" href="https://www.instagram.com/trimy_tomees/" target="_blank" rel="noopener">Instagram</a>
+      <a class="btn btn-ghost" href="https://www.google.com/maps/search/Trimy+Tomees+Udhampur" target="_blank" rel="noopener">Directions</a>
+    </div>
+    <dl class="facts">
+      <div><dt>Where</dt><dd>Udhampur, Jammu &amp; Kashmir</dd></div>
+      <div><dt>Open</dt><dd>Every day, 10am to 8pm</dd></div>
+      <div><dt>For</dt><dd>Women and men</dd></div>
+    </dl>
+  </section>
+</main>
+
+<footer class="foot">
+  <span>Trimy Tomees, luxury unisex salon</span>
+  <span class="script">Your Signature Look, Our Luxury Touch</span>
+</footer>
+
+<!-- Monogram: two overlapping didone T's (hand-built paths) -->
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <symbol id="tt" viewBox="0 0 400 300">
+    <path id="t1" d=""/>
+    <path id="t2" d=""/>
+  </symbol>
+</svg>
+
+<script src="../vendor/gsap.min.js"></script>
+<script src="../vendor/ScrollTrigger.min.js"></script>
+<script src="../vendor/lenis.min.js"></script>
+<script type="module" src="app.js"></script>
+</body>
+</html>
