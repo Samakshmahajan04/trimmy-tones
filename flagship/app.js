@@ -1,5 +1,5 @@
 import * as THREE from '../vendor/three.module.min.js';
-import { T1, T2 } from './monogram.js';
+import { T1, T2 } from './monogram.js?v=3';
 
 const WHATSAPP = '919800000000'; // placeholder, replace with the salon's number
 const gsap = window.gsap, ScrollTrigger = window.ScrollTrigger;
