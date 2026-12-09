@@ -24,8 +24,10 @@ gsap.ticker.lagSmoothing(0);
    THREE: renderer, camera
    ========================================================= */
 const canvas = document.getElementById('gl');
-const renderer = new THREE.WebGLRenderer({ canvas, antialias: true, alpha: true, powerPreference: 'high-performance' });
-renderer.setPixelRatio(Math.min(devicePixelRatio, isSmall ? 1.6 : 2));
+const MAX_DPR = Math.min(devicePixelRatio, isSmall ? 1.5 : 1.5);
+let dpr = MAX_DPR;
+const renderer = new THREE.WebGLRenderer({ canvas, antialias: devicePixelRatio < 1.5, alpha: true, powerPreference: 'high-performance', stencil: false });
+renderer.setPixelRatio(dpr);
 const scene = new THREE.Scene();
 const camera = new THREE.PerspectiveCamera(35, innerWidth/innerHeight, .1, 60);
 camera.position.z = 10;
@@ -33,7 +35,7 @@ let visH = 2*Math.tan(THREE.MathUtils.degToRad(17.5))*10, visW = visH*camera.asp
 const toWorld = (px, py) => [ (px - innerWidth/2) * visH/innerHeight, -(py - innerHeight/2) * visH/innerHeight ];
 
 /* curved, tapered petal, centred on its middle; lies in XY, cupped in Z */
-function petalGeometry(len, wid, segX=6, segY=9, cup=.9){
+function petalGeometry(len, wid, segX=3, segY=5, cup=.9){
   const g = new THREE.PlaneGeometry(wid, len, segX, segY);
   const p = g.attributes.position;
   for(let i=0;i<p.count;i++){
@@ -72,7 +74,7 @@ const uLight = { value: new THREE.Vector3(.3, .6, .75).normalize() };
 /* =========================================================
    PETALS: swirl -> monogram -> blown into a falling field
    ========================================================= */
-const N = isSmall ? 900 : 1700;
+const N = isSmall ? 560 : 1150;
 const pGeo = new THREE.InstancedBufferGeometry().copy(petalGeometry(.26, .21));
 pGeo.instanceCount = N;
 const aSwirl = new Float32Array(N*3), aLogo = new Float32Array(N*3), aField = new Float32Array(N*3), aRand = new Float32Array(N*4), aCol = new Float32Array(N*3);
@@ -97,7 +99,8 @@ for(let i=0;i<N;i++){
   aField[i*3] = (Math.random()-.5);                // normalised, scaled in shader
   aField[i*3+1] = Math.random();
   aField[i*3+2] = -5 + Math.random()*5.5;
-  for(let k=0;k<4;k++) aRand[i*4+k] = Math.random();
+  for(let k=0;k<3;k++) aRand[i*4+k] = Math.random();
+  aRand[i*4+3] = (i + .5)/N;   // ordered: lets us draw only the first K petals
   pick().toArray(aCol, i*3);
 }
 sampleLogo();
@@ -145,7 +148,7 @@ const pMat = new THREE.ShaderMaterial({
       float calm = g*(1. - b);
       vec3 a = vec3(aRand.x*6.28 + t*(.6+aRand.z), aRand.y*6.28 + t*(.4+aRand.w*.8), 0.) * (1. - calm*.88);
       a.z = aRand.z*6.28 + t*.3*(1.-calm);
-      float sc = mix(.62, .82, b) * (.6 + aRand.y*.6);
+      float sc = mix(.78, .82, b) * (.6 + aRand.y*.6);
       sc *= step(aRand.w, mix(1., uDensity, b));           // thin out after the hero
       mat3 R = rot(a);
       vec3 pos = p + R*(position*sc);
@@ -165,17 +168,12 @@ scene.add(petals);
 function blossomGeometry(){
   const petalsN = 5, parts = [];
   for(let k=0;k<petalsN;k++){
-    const g = petalGeometry(.15, .13, 4, 6, 1.2);
+    const g = petalGeometry(.15, .13, 2, 3, 1.2);
     g.translate(0, .075, 0);
     g.rotateX(-.45);
     g.rotateZ(k/petalsN*Math.PI*2 + (Math.random()-.5)*.2);
     parts.push(g);
   }
-  // tiny centre
-  const ctr = new THREE.SphereGeometry(.022, 6, 4); ctr.translate(0,0,.03);
-  // UV on centre: map to base so it shades darker
-  const uvs = ctr.attributes.uv; for(let i=0;i<uvs.count;i++) uvs.setXY(i,.5,.02);
-  parts.push(ctr);
   // manual merge
   let total = 0, idxTotal = 0; parts.forEach(g => { total += g.attributes.position.count; idxTotal += g.index.count; });
   const pos = new Float32Array(total*3), nor = new Float32Array(total*3), uv = new Float32Array(total*2), idx = new Uint32Array(idxTotal);
@@ -190,9 +188,9 @@ function blossomGeometry(){
   m.setIndex(new THREE.BufferAttribute(idx,1));
   return m;
 }
-const B = isSmall ? 700 : 1500, L = isSmall ? 120 : 260;
+const B = isSmall ? 460 : 950, L = isSmall ? 70 : 150;
 const aGeo = new THREE.InstancedBufferGeometry().copy(blossomGeometry());
-const lGeo = new THREE.InstancedBufferGeometry().copy(petalGeometry(.24, .11, 3, 6, .4));
+const lGeo = new THREE.InstancedBufferGeometry().copy(petalGeometry(.24, .11, 1, 3, .4));
 aGeo.instanceCount = B; lGeo.instanceCount = L;
 function archAttrs(geo, n, leaf){
   geo.setAttribute('aOff', new THREE.InstancedBufferAttribute(new Float32Array(n*3), 3));
@@ -289,20 +287,27 @@ function resize(){
   pU.uField.value.set(visW*1.5, visH*1.7);
   layoutArch();
 }
-addEventListener('resize', () => { resize(); ScrollTrigger.refresh(); });
+addEventListener('resize', () => { resize(); sizeInside(); ScrollTrigger.refresh(); });
 resize();
 
 const wordmark = document.getElementById('wordmark');
 let mx = innerWidth/2, my = innerHeight/2;
+let ptrQueued = false, wmRect = null;
 addEventListener('pointermove', e => {
   mx = e.clientX; my = e.clientY;
   const [wx, wy] = toWorld(mx, my); pU.uMouse.value.set(wx, wy, 0);
-  const r = wordmark.getBoundingClientRect();
+  if(ptrQueued || heroP > .3) return; ptrQueued = true;
+  requestAnimationFrame(paintWordmark);
+}, { passive: true });
+function paintWordmark(){
+  ptrQueued = false;
+  const r = wmRect || (wmRect = wordmark.getBoundingClientRect());
   wordmark.style.setProperty('--lx', ((mx - r.left)/r.width*100).toFixed(1)+'%');
   wordmark.style.setProperty('--ly', ((my - r.top)/r.height*100).toFixed(1)+'%');
   const sx = clamp((r.left + r.width/2 - mx)/innerWidth, -.5, .5)*10, sy = clamp((r.top + r.height/2 - my)/innerHeight, -.5, .5)*10 + 3;
   wordmark.style.setProperty('--sx', sx.toFixed(1)+'px'); wordmark.style.setProperty('--sy', sy.toFixed(1)+'px');
-}, { passive: true });
+}
+addEventListener('resize', () => { wmRect = null; });
 addEventListener('pointerleave', () => pU.uMouse.value.set(99,99,0));
 
 /* =========================================================
@@ -334,15 +339,22 @@ ScrollTrigger.create({ trigger: hero, start: 'top top', end: 'bottom bottom', sc
 
 // horizontal walk through real photos
 const inside = document.getElementById('inside'), track = document.getElementById('track');
-function sizeInside(){ inside.style.height = (track.scrollWidth - innerWidth + innerHeight) + 'px'; }
+const frames = [...track.querySelectorAll('.arch-frame')];
+let frameCentres = [], trackMax = 0;
+function sizeInside(){
+  inside.style.height = (track.scrollWidth - innerWidth + innerHeight) + 'px';
+  trackMax = track.scrollWidth - innerWidth;
+  const t0 = track.getBoundingClientRect().left;
+  frameCentres = frames.map(f => { const r = f.getBoundingClientRect(); return r.left - t0 + r.width/2; });
+}
 sizeInside(); addEventListener('load', () => { sizeInside(); ScrollTrigger.refresh(); });
 ScrollTrigger.create({ trigger: inside, start: 'top top', end: 'bottom bottom', scrub: true,
   onUpdate: s => {
-    const max = track.scrollWidth - innerWidth;
-    track.style.transform = `translate3d(${-s.progress*max}px,0,0)`;
-    track.querySelectorAll('.arch-frame').forEach(f => {
-      const r = f.getBoundingClientRect(), c = (r.left + r.width/2)/innerWidth - .5;
-      f.style.setProperty('--px', (-8 - c*14).toFixed(2) + '%');
+    const x = -s.progress*trackMax;
+    track.style.transform = `translate3d(${x.toFixed(1)}px,0,0)`;
+    frames.forEach((f, i) => {
+      const c = (frameCentres[i] + x)/innerWidth - .5;
+      if(c > -1.2 && c < 1.2) f.style.setProperty('--px', (-8 - c*14).toFixed(2) + '%');
     });
   } });
 
@@ -425,23 +437,86 @@ function stem(x1, y1, x2, y2){
 }
 [[260,220,170,0],[520,640,230,1.3],[150,820,120,2.1],[900,180,140,.5],[1180,520,250,2.7],[1450,170,120,1.1],[1480,860,180,.2],[760,930,110,1.9],[90,470,90,2.4],[1020,820,90,.9]]
   .forEach(([x,y,r,s], i) => { if(i % 3 === 0) stem(x, y + r, x - 60, y + r + 200); rose(x, y, r, s); });
-let roseRaf = 0;
-document.getElementById('roses').addEventListener('pointermove', e => {
-  if(roseRaf) return;
-  roseRaf = requestAnimationFrame(() => {
-    roseRaf = 0;
-    const r = roseWall.getBoundingClientRect();
-    const dx = e.clientX - (r.left + r.width/2), dy = e.clientY - (r.top + r.height/2);
-    sun.setAttribute('azimuth', (Math.atan2(dy, dx)*180/Math.PI).toFixed(1));
-    sun.setAttribute('elevation', (72 - clamp(Math.hypot(dx, dy)/(r.width/2))*24).toFixed(1));
+/* Pre-light the wall from four directions once (the SVG lighting filter is too heavy
+   to run live), then blend the four bitmaps by cursor or scroll. Blending opacity is
+   handled by the compositor, so it costs almost nothing per frame. */
+const rosesSec = document.getElementById('roses');
+const LIGHTS = [225, 315, 45, 135];             // from top-left, top-right, bottom-right, bottom-left
+const litImgs = [];
+function renderLit(az){
+  return new Promise(res => {
+    sun.setAttribute('azimuth', az); sun.setAttribute('elevation', 58);
+    const xml = new XMLSerializer().serializeToString(roseWall)
+      .replace('<svg', '<svg width="1600" height="1000"');
+    const src = new Image();
+    src.onload = () => {
+      const w = isSmall ? 900 : 1600, h = w*1000/1600, cv = document.createElement('canvas');
+      cv.width = w; cv.height = h;
+      try { cv.getContext('2d').drawImage(src, 0, 0, w, h); cv.toBlob(b => res(b ? URL.createObjectURL(b) : src.src), 'image/jpeg', .86); }
+      catch(e){ res(src.src); }
+    };
+    src.onerror = () => res(null);
+    src.src = URL.createObjectURL(new Blob([xml], { type: 'image/svg+xml' }));
+  });
+}
+const idle = cb => ('requestIdleCallback' in window) ? requestIdleCallback(cb, { timeout: 1500 }) : setTimeout(cb, 200);
+async function buildLit(){
+  for(let k=0;k<LIGHTS.length;k++){
+    await new Promise(r => idle(r));
+    const url = await renderLit(LIGHTS[k]);
+    if(!url){ roseWall.style.visibility = 'visible'; return; }   // fall back to the live SVG
+    const im = new Image(); im.className = 'rose-lit' + (k === 0 ? ' base' : ''); im.alt = ''; im.decoding = 'async'; im.src = url;
+    await Promise.race([im.decode().catch(() => {}), new Promise(r => setTimeout(r, 1200))]);
+    rosesSec.insertBefore(im, rosesSec.querySelector('.roses-copy'));
+    litImgs.push(im);
+  }
+  roseGroup.parentNode.remove();                       // drop the live filtered SVG for good
+  setLight(200);
+}
+// stack weights -> per-layer opacities so the four layers mix to the right blend
+function setLight(deg){
+  if(litImgs.length < 4) return;
+  const w = LIGHTS.map(a => { const d = Math.cos((deg - a)*Math.PI/180); return d > 0 ? d*d : 0; });
+  const sum = w.reduce((a,b) => a+b, 0) || 1; for(let i=0;i<4;i++) w[i] /= sum;
+  let rest = 1;
+  for(let i=3;i>=1;i--){ const o = rest > 1e-3 ? clamp(w[i]/rest) : 0; litImgs[i].style.opacity = o.toFixed(3); rest -= w[i]; }
+}
+// light follows the cursor on laptops, and turns with scroll on phones
+let roseQueued = false, roseEv = null;
+rosesSec.addEventListener('pointermove', e => {
+  roseEv = e; if(roseQueued) return; roseQueued = true;
+  requestAnimationFrame(() => {
+    roseQueued = false;
+    const r = rosesSec.getBoundingClientRect();
+    setLight(Math.atan2(roseEv.clientY - (r.top + r.height/2), roseEv.clientX - (r.left + r.width/2))*180/Math.PI);
   });
 });
+if(matchMedia('(hover: none)').matches){
+  ScrollTrigger.create({ trigger: rosesSec, start: 'top bottom', end: 'bottom top', onUpdate: s => setLight(180 + s.progress*180) });
+}
+let litStarted = false;
+const startLit = () => { if(!litStarted){ litStarted = true; buildLit().catch(() => { roseWall.style.visibility = 'visible'; }); } };
+addEventListener('load', () => setTimeout(startLit, 2500));
+ScrollTrigger.create({ trigger: rosesSec, start: 'top 250%', once: true, onEnter: startLit });
 
 /* =========================================================
    Render loop
    ========================================================= */
 const clock = new THREE.Clock();
+const last = {};
+const setStyle = (el, key, prop, val) => { if(last[key] !== val){ last[key] = val; el.style[prop] = val; } };
+let ftSum = 0, ftN = 0, good = 0, prevT = performance.now();
+function adapt(now){
+  const dt = now - prevT; prevT = now;
+  if(dt > 200 || document.hidden) return;          // ignore tab switches
+  ftSum += dt; ftN++;
+  if(ftN < 45) return;
+  const avg = ftSum/ftN; ftSum = 0; ftN = 0;
+  if(avg > 19 && dpr > .6){ dpr = Math.max(.6, +(dpr - .2).toFixed(2)); renderer.setPixelRatio(dpr); renderer.setSize(innerWidth, innerHeight, false); good = 0; }
+  else if(avg < 15.5 && dpr < MAX_DPR && ++good > 4){ dpr = Math.min(MAX_DPR, +(dpr + .1).toFixed(2)); renderer.setPixelRatio(dpr); renderer.setSize(innerWidth, innerHeight, false); good = 0; }
+}
 function frame(){
+  adapt(performance.now());
   const t = clock.getElapsedTime();
   pU.uTime.value = t; aU.uTime.value = t;
   pU.uScroll.value = window.scrollY;
@@ -450,17 +525,19 @@ function frame(){
   const z = smooth(0, 1, heroP) * 7.2;
   arch.position.z = z;
   const scale = 10/(10 - z);
-  wall.style.transform = `scale(${scale.toFixed(4)})`;
-  wall.style.opacity = (1 - smooth(.42, .72, heroP)).toFixed(3);
-  heroFoot.style.opacity = hint.style.opacity = (1 - smooth(.04, .2, heroP)).toFixed(3);
+  setStyle(wall, 'wt', 'transform', `scale(${scale.toFixed(4)})`);
+  setStyle(wall, 'wo', 'opacity', (1 - smooth(.42, .72, heroP)).toFixed(3));
+  const fo = (1 - smooth(.04, .2, heroP)).toFixed(3);
+  setStyle(heroFoot, 'fo', 'opacity', fo); setStyle(hint, 'ho', 'opacity', fo);
   aU.uBurst.value = smooth(.45, 1, heroP);
   arch.visible = heroP < .995;
   pU.uDensity.value = .38 - smooth(.6, 1, heroP)*.31;
-  nav.classList.toggle('solid', heroP > .98);
+  // once the petals have finished blowing away, only submit the visible ones
+  pGeo.instanceCount = pU.uBlow.value >= 1 ? Math.ceil(N*pU.uDensity.value) : N;
+  const solid = heroP > .98; if(last.nav !== solid){ last.nav = solid; nav.classList.toggle('solid', solid); }
   const si = smooth(.66, .86, heroP) * (1 - smooth(.96, 1, heroP));
-  stepIn.style.opacity = si.toFixed(3); stepIn.style.transform = `translateY(-50%) scale(${(.92 + si*.08).toFixed(3)})`;
+  setStyle(stepIn, 'so', 'opacity', si.toFixed(3)); setStyle(stepIn, 'st', 'transform', `translateY(-50%) scale(${(.92 + si*.08).toFixed(3)})`);
 
   renderer.render(scene, camera);
-  requestAnimationFrame(frame);
 }
-frame();
+gsap.ticker.add(frame);
