@@ -1,5 +1,5 @@
 import * as THREE from '../vendor/three.module.min.js';
-import { T1, T2 } from './monogram.js?v=3';
+import { T1, T2 } from './monogram.js?v=4';
 
 const WHATSAPP = '919800000000'; // placeholder, replace with the salon's number
 const gsap = window.gsap, ScrollTrigger = window.ScrollTrigger;
@@ -538,6 +538,11 @@ function frame(){
   const si = smooth(.66, .86, heroP) * (1 - smooth(.96, 1, heroP));
   setStyle(stepIn, 'so', 'opacity', si.toFixed(3)); setStyle(stepIn, 'st', 'transform', `translateY(-50%) scale(${(.92 + si*.08).toFixed(3)})`);
 
-  renderer.render(scene, camera);
+  // petals belong to the top section only: fade out as you step inside, then stop drawing
+  const glOp = 1 - smooth(.8, .97, heroP);
+  setStyle(canvas, 'go', 'opacity', glOp.toFixed(3));
+  const show = glOp > .001;
+  if(last.glv !== show){ last.glv = show; canvas.style.visibility = show ? 'visible' : 'hidden'; }
+  if(show) renderer.render(scene, camera);
 }
 gsap.ticker.add(frame);
