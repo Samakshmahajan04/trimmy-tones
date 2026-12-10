@@ -1,0 +1,111 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Book a visit · Trimy Tomees, Udhampur</title>
+<meta name="description" content="Book your visit to Trimy Tomees, luxury unisex salon in Udhampur. Choose your services, see your price and pick a time.">
+<meta name="theme-color" content="#FFF4F6">
+<link rel="icon" href="logo/trimy-tomees-monogram.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Josefin+Sans:wght@200;300;400;600&family=Pinyon+Script&family=Figtree:wght@400;500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="book.css?v=4">
+</head>
+<body>
+
+<header class="bk-nav">
+  <a href="index.html" class="bk-brand" aria-label="Trimy Tomees home">
+    <img src="logo/trimy-tomees-monogram.svg" alt="" width="40" height="30">
+    <span>Trimy Tomees</span>
+  </a>
+  <a href="index.html" class="bk-back">Back to the salon</a>
+</header>
+
+<main class="bk" id="app">
+  <div class="bk-flow" id="flow">
+    <div class="bk-title">
+      <p class="script">Your signature look</p>
+      <h1>Book a visit</h1>
+      <p class="lede">Choose as many services as you like. We work out the time your visit needs and only show times when someone is free for all of it.</p>
+    </div>
+
+    <section class="step" id="stepFor" aria-labelledby="hFor">
+      <h2 id="hFor"><span class="n">1</span> Who is the visit for?</h2>
+      <div class="seg" role="radiogroup" aria-labelledby="hFor">
+        <button type="button" role="radio" data-for="women" aria-checked="true">Women</button>
+        <button type="button" role="radio" data-for="men" aria-checked="false">Men</button>
+      </div>
+    </section>
+
+    <section class="step" id="stepServices" aria-labelledby="hSvc">
+      <h2 id="hSvc"><span class="n">2</span> Choose your services</h2>
+      <label class="search">
+        <span class="sr">Search services</span>
+        <input type="search" id="q" placeholder="Search, for example facial, beard, pedicure" autocomplete="off">
+      </label>
+      <div id="cats" class="cats"></div>
+    </section>
+
+    <section class="step" id="stepStaff" aria-labelledby="hStaff">
+      <h2 id="hStaff"><span class="n">3</span> Who would you like?</h2>
+      <div id="staff" class="staff"></div>
+    </section>
+
+    <section class="step" id="stepTime" aria-labelledby="hTime">
+      <h2 id="hTime"><span class="n">4</span> Pick a day and time</h2>
+      <div id="days" class="days" role="listbox" aria-label="Day"></div>
+      <div id="times" class="times" aria-live="polite"></div>
+    </section>
+
+    <section class="step" id="stepDetails" aria-labelledby="hDet">
+      <h2 id="hDet"><span class="n">5</span> Your details</h2>
+      <form id="details" class="details" novalidate>
+        <label>Name
+          <input name="name" autocomplete="name" required maxlength="60">
+        </label>
+        <label>WhatsApp number
+          <span class="phone"><span aria-hidden="true">+91</span><input name="phone" inputmode="numeric" autocomplete="tel-national" required maxlength="14" placeholder="10-digit mobile number"></span>
+        </label>
+        <label class="wide"><span>Anything we should know? <span class="opt">Optional</span></span>
+          <textarea name="notes" rows="2" maxlength="300" placeholder="For example, allergies or a reference photo you'll bring"></textarea>
+        </label>
+        <label class="check wide"><input type="checkbox" name="optin"> Send my confirmation and reminders on WhatsApp</label>
+        <p class="pay wide">You pay at the salon after your visit: cash, UPI or card.</p>
+        <p class="err wide" id="err" role="alert"></p>
+      </form>
+    </section>
+  </div>
+
+  <!-- The appointment card: fills in as you choose -->
+  <aside class="card" id="card" aria-label="Your appointment">
+    <button type="button" class="card-peek" id="peek" aria-expanded="false" aria-controls="cardBody">
+      <span id="peekText">No services yet</span>
+      <span class="peek-cta">View</span>
+    </button>
+    <div class="card-body" id="cardBody">
+      <p class="card-kicker">Your appointment</p>
+      <p class="card-when" id="when">Choose services to begin</p>
+      <div class="ribbon" id="ribbon" aria-hidden="true"></div>
+      <ul class="lines" id="lines"></ul>
+      <div class="totals">
+        <div><span>Time</span><strong id="tTime">0 min</strong></div>
+        <div><span>Price</span><strong id="tPrice">₹0</strong></div>
+      </div>
+      <p class="from-note" id="fromNote" hidden>Prices marked "from" depend on hair length and products, and are confirmed at the salon.</p>
+      <button type="button" class="btn-book" id="book" disabled>Confirm booking</button>
+      <p class="card-hint" id="hint">Add a service to see your price.</p>
+    </div>
+  </aside>
+</main>
+
+<section class="done" id="done" hidden aria-live="polite"></section>
+
+<footer class="bk-foot">
+  <span>Golmela Chowk, National Highway, Udhampur</span>
+  <span class="demo">Preview: bookings are saved on this device only. <button type="button" id="reset">Reset demo bookings</button></span>
+</footer>
+
+<script type="module" src="booking/book.js?v=1"></script>
+</body>
+</html>

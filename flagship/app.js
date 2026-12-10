@@ -1,7 +1,7 @@
 import * as THREE from '../vendor/three.module.min.js';
 import { T1, T2 } from './monogram.js?v=4';
 
-const WHATSAPP = '919800000000'; // placeholder, replace with the salon's number
+const WHATSAPP = '916005961356'; // salon's number from the rate card
 const gsap = window.gsap, ScrollTrigger = window.ScrollTrigger;
 gsap.registerPlugin(ScrollTrigger);
 const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
@@ -368,16 +368,17 @@ ScrollTrigger.create({ trigger: '#signature', start: 'top 80%', end: 'center 45%
   }) });
 
 /* =========================================================
-   Menu (sample prices except trimming, which is from the salon's menu card)
+   Menu: services only. Prices stay private and appear in booking,
+   once someone picks a service (salon's request).
    ========================================================= */
 const MENU = [
-  { tab:'Hair', img:'../images/woman-hair.jpg', note:'Cuts, colour and care for every length.', items:[['Haircut and blow-dry','₹ 399'],['Global colour','₹ 1,499'],['Highlights','₹ 1,999'],['Keratin treatment','₹ 3,499'],['Hair spa','₹ 799']] },
-  { tab:'Men', img:'../images/men-fade.jpg', note:'Fades, beards and a hot-towel finish.', items:[['Haircut','₹ 199'],['Beard shape-up','₹ 149'],['Cut, beard and hot towel','₹ 299'],['Hair colour','₹ 499'],['Groom package','₹ 2,499']] },
-  { tab:'Trimming', img:'../images/facial.jpg', note:'Signature Finish, from the salon menu.', items:[['Full front','₹ 200'],['Full back','₹ 200'],['Full legs','₹ 200'],['Full arms','₹ 200']] },
-  { tab:'Skin', img:'../images/woman-skin.jpg', note:'Cleanups, facials and pre-bridal plans.', items:[['Cleanup','₹ 499'],['De-tan','₹ 699'],['Glow facial','₹ 1,199'],['Hydra facial','₹ 1,999']] },
-  { tab:'Bridal', img:'../images/bride-red.jpg', note:'HD and airbrush, with a trial first.', items:[['Bridal HD makeup','₹ 12,000'],['Airbrush bridal','₹ 15,000'],['Engagement look','₹ 6,000'],['Party makeup','₹ 2,500']] },
-  { tab:'Mehendi', img:'../images/mehendi-hand.jpg', note:'Arabic, Rajasthani and portrait designs.', items:[['Bridal hands and feet','₹ 5,100'],['Arabic, both hands','₹ 600'],['Guest mehendi','₹ 300']] },
-  { tab:'Nails', img:'../images/nails.jpg', note:'Gel, extensions and art.', items:[['Gel polish','₹ 599'],['Extensions','₹ 1,299'],['Nail art, per nail','₹ 99']] },
+  { tab:'Women\'s hair', img:'../images/woman-hair.jpg', note:'The Diva Edit: cuts, spa, styling and care.', items:['Signature style cut','Princess hair cut','Style maintenance cut','Wash and hydrate therapy','Relaxation therapy','Hair spa: Enrich, Schwarzkopf, Elements','Ironing, curls, hair do and blow dry'] },
+  { tab:'Colour', img:'../images/woman-hair.jpg', note:'Signature colour experience and hair treatments.', items:['Global colour','Highlights','Balayage and ombre','Root touch-up: Wella, L\'Oréal','Keratin, smoothening and kera smooth','Hair botox'] },
+  { tab:'Men', img:'../images/men-fade.jpg', note:'Signature Style cuts, beards and trimming.', items:['Signature style cut','Beard or shave','Beard colour','Head massage','Body trimming: front, back, arms, legs, full body','Waxing: Royal Skin Smoothing'] },
+  { tab:'Skin', img:'../images/woman-skin.jpg', note:'Cleanups, facials, bleach and D-Tan, for women and men.', items:['Cleanups: Lotus, O3+, VLCC, Nature Essence','Facials: Kanpeki, Hydra, Age Lock, O2C2, Ozone, Korean glass','Bleach and D-Tan: Oxy, O3+, Sara','Full body bleach, D-Tan and polishing','Back clean-up and arms polishing'] },
+  { tab:'Wax and threading', img:'../images/facial.jpg', note:'Skin Smooth Wax Rituals in sugar or Rica wax.', items:['Face, brows and upper lip','Arms, legs, back and belly','Full body wax','Brazilian bikini wax','Threading: eyebrows, forehead, full face'] },
+  { tab:'Nails', img:'../images/nails.jpg', note:'Signature Head and Foot Therapy and the Nail Lounge.', items:['Basic, advance and luxury pedicure','Basic, advance and luxury manicure','Acrylic extensions','Bridal nails','Polish change and removal'] },
+  { tab:'Makeup', img:'../images/bride-red.jpg', note:'Glam Artistry for parties and weddings.', items:['Party makeup','HD makeup','Signature HD makeup'] },
 ];
 const tabs = document.getElementById('menuTabs'), list = document.getElementById('menuList'), img = document.getElementById('menuImg');
 MENU.forEach((m, i) => {
@@ -389,8 +390,8 @@ function showMenu(i){
   [...tabs.children].forEach((b, j) => b.setAttribute('aria-selected', i === j));
   img.classList.add('swap');
   setTimeout(() => { img.src = m.img; img.alt = m.tab + ' at Trimy Tomees'; img.onload = () => img.classList.remove('swap'); }, 250);
-  list.innerHTML = `<div class="fadein"><h3>${m.tab}</h3><p class="note">${m.note}</p><ul>${m.items.map(([a,p]) => `<li>${a}<span>${p}</span></li>`).join('')}</ul>
-    <a class="btn" target="_blank" rel="noopener" href="https://wa.me/${WHATSAPP}?text=${encodeURIComponent('Hi Trimy Tomees, I would like to book: ' + m.tab)}">Book ${m.tab.toLowerCase()}</a></div>`;
+  list.innerHTML = `<div class="fadein"><h3>${m.tab}</h3><p class="note">${m.note}</p><ul class="names">${m.items.map(a => `<li>${a}</li>`).join('')}</ul>
+    <a class="btn" href="book.html">Choose services and see prices</a></div>`;
 }
 showMenu(0);
 
