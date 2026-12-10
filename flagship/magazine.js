@@ -5,7 +5,7 @@
 // ===== EDIT: salon WhatsApp number (country code, no + or spaces) =====
 const WHATSAPP = "916005961356";
 // ===== EDIT: opening hours (24h, India time) =====
-const OPEN = { from: 10 * 60, to: 20 * 60 };
+const OPEN = { from: 9 * 60 + 30, to: 20 * 60, closedDay: 2 };  // closed on Tuesday
 
 const $ = (s, el = document) => el.querySelector(s);
 const $$ = (s, el = document) => [...el.querySelectorAll(s)];
@@ -21,13 +21,15 @@ else $('#waFab').classList.add('on');
 
 /* ---------- Live "Open now" status (India time) ---------- */
 function updateStatus() {
-  const [h, m] = new Intl.DateTimeFormat('en-GB', { timeZone: 'Asia/Kolkata', hour: '2-digit', minute: '2-digit', hour12: false })
-    .format(new Date()).split(':').map(Number);
-  const mins = h * 60 + m, open = mins >= OPEN.from && mins < OPEN.to;
+  const parts = Object.fromEntries(new Intl.DateTimeFormat('en-GB', { timeZone: 'Asia/Kolkata', weekday: 'short', hour: '2-digit', minute: '2-digit', hour12: false })
+    .formatToParts(new Date()).map(p => [p.type, p.value]));
+  const mins = +parts.hour * 60 + +parts.minute, tue = parts.weekday === 'Tue';
+  const open = !tue && mins >= OPEN.from && mins < OPEN.to;
+  const closedText = tue ? 'Closed today · open Wednesday 9:30 AM' : mins >= OPEN.to && parts.weekday === 'Mon' ? 'Closed · open Wednesday 9:30 AM' : 'Closed · opens 9:30 AM';
   $$('[data-status]').forEach(el => {
     el.classList.add('status');
     el.classList.toggle('open', open);
-    $('span', el).textContent = open ? 'Open now · till 8 PM' : 'Closed · opens 10 AM';
+    $('span', el).textContent = open ? 'Open now · till 8 PM' : closedText;
   });
 }
 updateStatus();

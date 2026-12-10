@@ -1,21 +1,25 @@
-import { CATEGORIES, STAFF, SETTINGS, ITEMS } from './catalog.js?v=1';
-import { availableSlots, stillFree, label12, fmtDur, isoDate } from './slots.js?v=1';
+import { CATEGORIES, STAFF, SETTINGS, ITEMS, timed } from './catalog.js?v=2';
+import { availableSlots, stillFree, label12, fmtDur, isoDate } from './slots.js?v=2';
 
 const $ = s => document.querySelector(s);
 const esc = s => String(s).replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
 const rupees = n => '₹' + n.toLocaleString('en-IN');
 const STAFF_BY_ID = new Map(STAFF.map(s => [s.id, s]));
-const KEY = 'tt-bookings-v1';
+const KEY = 'tt-bookings-v2';
 
 /* ---------------- storage (Phase 2 swaps this for the database) ---------------- */
 const load = () => { try { return JSON.parse(localStorage.getItem(KEY)) || null; } catch { return null; } };
 const save = list => localStorage.setItem(KEY, JSON.stringify(list));
 function seedDemo() {
-  // A few bookings so the blocking can be seen. Tomorrow 10:00: Person A, men's cut + beard (45 min).
-  const t = new Date(); t.setDate(t.getDate() + 1); const d = isoDate(t);
-  const seg = (item, staff, start) => ({ item, staff, start, end: start + ITEMS.get(item).dur });
+  // A few bookings so the blocking can be seen, on the next open day.
+  // 9:30 am: Person A, men's hair cut + beard (45 min together), so the
+  // men's stylist is next free at 10:15.
+  const t = new Date(); t.setDate(t.getDate() + 1);
+  while (SETTINGS.closedWeekdays.includes(t.getDay())) t.setDate(t.getDate() + 1);
+  const d = isoDate(t);
+  const seg = (item, staff, start, dur = ITEMS.get(item).dur) => ({ item, staff, start, end: start + dur });
   return [
-    { id: 'TT-DEMO1', date: d, status: 'booked', name: 'Person A', segments: [seg('m-cut-signature', 'st1', 600), seg('m-beard', 'st1', 630)] },
+    { id: 'TT-DEMO1', date: d, status: 'booked', name: 'Person A', segments: [seg('m-cut-signature', 'st1', 570), seg('m-beard', 'st1', 600, 15)] },
     { id: 'TT-DEMO2', date: d, status: 'booked', name: 'Demo', segments: [seg('w-col-global', 'st2', 660)] },
     { id: 'TT-DEMO3', date: d, status: 'booked', name: 'Demo', segments: [seg('w-fa-hydra', 'st3', 720), seg('w-fa-hydra', 'st4', 720)] },
   ];
@@ -25,11 +29,11 @@ let bookings = load() ?? (() => { const s = seedDemo(); save(s); return s; })();
 /* ---------------- state ---------------- */
 const state = { who: 'women', picked: new Map(), pref: null, date: null, start: null, plan: null, q: '' };
 
-const chosen = () => [...state.picked.entries()].map(([id, v]) => {
+const chosen = () => timed([...state.picked.entries()].map(([id, v]) => {
   const it = ITEMS.get(id);
   const price = it.variants ? it.variants[v][1] : it.price;
   return { ...it, price, variantLabel: it.variants ? it.variants[v][0] : null };
-});
+}));
 const priceText = it => it.unit ? `${rupees(it.price)} ${it.unit}` : (it.from ? `from ${rupees(it.price)}` : rupees(it.price));
 
 /* ---------------- who for ---------------- */
@@ -161,7 +165,7 @@ function renderCard() {
   $('#ribbon').innerHTML = items.map(i => `<i style="flex:${i.dur}"></i>`).join('');
   $('#lines').innerHTML = items.length ? items.map((i, n) => {
     const s = seg(i.id);
-    const meta = [fmtDur(i.dur), i.variantLabel && `${i.variantLabel} wax`, s && `${label12(s.start)}, ${STAFF_BY_ID.get(s.staff).name}`].filter(Boolean).join(' · ');
+    const meta = [fmtDur(i.dur), i.combo && `${i.combo} together`, i.variantLabel && `${i.variantLabel} wax`, s && `${label12(s.start)}, ${STAFF_BY_ID.get(s.staff).name}`].filter(Boolean).join(' · ');
     return `<li><span class="dot" style="background:${colours[n % 4]}"></span><span class="nm">${esc(i.name)}</span><span class="pr">${priceText(i)}</span>
       <button type="button" class="x" data-remove="${i.id}" aria-label="Remove ${esc(i.name)}">×</button><span class="meta">${esc(meta)}</span></li>`;
   }).join('') : '<li class="empty">Your services and prices appear here.</li>';
@@ -172,8 +176,14 @@ function renderCard() {
   $('#when').textContent = state.start != null
     ? `${LONG.format(new Date(state.date + 'T00:00'))}, ${label12(state.start)} to ${label12(state.start + mins)}`
     : items.length ? 'Pick a day and time' : 'Choose services to begin';
-  $('#book').disabled = state.start == null;
-  $('#hint').textContent = !items.length ? 'Add a service to see your price.' : state.start == null ? 'Pick a time to continue.' : 'Add your name and number, then confirm.';
+  const named = !!$('#details').name.value.trim();
+  $('#book').disabled = state.start == null || !named || !otp.verified;
+  $('#hint').textContent = !items.length ? 'Add a service to see your price.'
+    : state.start == null ? 'Pick a time to continue.'
+    : !named ? 'Add your name to continue.'
+    : !otp.verified ? 'Verify your WhatsApp number to confirm.'
+    : 'All set. Confirm your booking.';
+  $('#advNote').hidden = !items.some(i => i.advance);
   $('#peekText').textContent = items.length ? `${items.length} service${items.length > 1 ? 's' : ''} · ${fmtDur(mins)} · ${(anyFrom ? 'from ' : '') + rupees(sum)}` : 'No services yet';
 }
 $('#lines').addEventListener('click', e => {
@@ -199,7 +209,8 @@ $('#book').addEventListener('click', () => {
   const name = f.name.value.trim();
   const phone = f.phone.value.replace(/\D/g, '').replace(/^91(?=\d{10}$)/, '').replace(/^0/, '');
   f.name.setAttribute('aria-invalid', !name); f.phone.setAttribute('aria-invalid', !/^[6-9]\d{9}$/.test(phone));
-  if (!name || !/^[6-9]\d{9}$/.test(phone)) {
+  if (!name || !/^[6-9]\d{9}$/.test(phone) || !otp.verified || otp.phone !== phone) {
+    if (name && /^[6-9]\d{9}$/.test(phone)) { $('#err').textContent = 'Verify your WhatsApp number with the code first.'; $('#sendCode').focus(); return; }
     $('#err').textContent = !name ? 'Add your name so we know who to expect.' : 'Enter a 10-digit mobile number, for example 98765 43210.';
     $('#card').classList.remove('open');
     (!name ? f.name : f.phone).focus(); return;
@@ -216,8 +227,9 @@ $('#book').addEventListener('click', () => {
   const items = chosen();
   const booking = {
     id, date: state.date, status: 'booked', created: new Date().toISOString(), source: 'website',
-    name, phone, notes: f.notes.value.trim(), optin: true, payment: { mode: f.pay.value, status: f.pay.value === 'online' ? 'paid' : 'due' },
-    items: items.map(i => ({ id: i.id, name: i.name, variant: i.variantLabel, price: i.price, from: !!(i.from || i.unit), dur: i.dur })),
+    name, phone, phoneVerified: true, notes: f.notes.value.trim(), optin: true,
+    payment: { mode: f.pay.value, status: f.pay.value === 'online' ? 'paid' : items.some(i => i.advance) ? 'advance due' : 'due' },
+    items: items.map(i => ({ id: i.id, name: i.name, variant: i.variantLabel, price: i.price, from: !!(i.from || i.unit), dur: i.dur, advance: !!i.advance })),
     segments: plan, start: plan[0].start, end: plan[plan.length - 1].end,
   };
   bookings.push(booking); save(bookings);
@@ -239,13 +251,14 @@ function showDone(b) {
     <p class="ref">Booking ${esc(b.id)}</p>
     <div class="ticket"><p style="font-weight:600;margin-bottom:6px">${esc(when)}</p><ul>${lines}</ul>
       <div class="tot"><span>Total</span><span>${anyFrom ? 'from ' : ''}${rupees(sum)}</span></div>
-      <p class="paybadge ${paid ? 'is-paid' : ''}">${paid ? 'Paid online' : 'Pay at the salon: cash, UPI or card'}</p></div>
+      <p class="paybadge ${paid ? 'is-paid' : ''}">${paid ? 'Paid online' : b.payment?.status === 'advance due' ? 'Advance payment needed: the salon will send a payment link' : 'Pay at the salon: cash, UPI or card'}</p></div>
     <p class="wa-sent">Confirmation and reminders will come on WhatsApp to +91 ${esc(b.phone.slice(0, 5) + ' ' + b.phone.slice(5))}.</p>
     <div class="actions">
       <button type="button" class="ghost" id="ics">Add to calendar</button>
       <a class="ghost" href="https://www.google.com/maps/search/?api=1&query=${encodeURIComponent('Trimy Tomees, ' + SETTINGS.address)}" target="_blank" rel="noopener">Get directions</a>
     </div>
     <button type="button" class="cancel" id="cancelB">Cancel this booking</button>
+    <p class="muted" style="font-size:.85rem;margin-top:6px">You can cancel or change up to ${SETTINGS.cancelHours} hour before your time.</p>
     <p style="margin-top:14px"><a href="book.html">Book another visit</a></p>
   </div>`;
   $('#app').hidden = true; $('#done').hidden = false; window.scrollTo(0, 0);
@@ -263,6 +276,67 @@ function downloadIcs(b) {
     `LOCATION:Trimy Tomees, ${SETTINGS.address}`, `DESCRIPTION:Booking ${b.id}`, 'END:VEVENT', 'END:VCALENDAR'].join('\r\n');
   const a = document.createElement('a'); a.href = URL.createObjectURL(new Blob([ics], { type: 'text/calendar' })); a.download = `trimy-tomees-${b.id}.ics`; a.click();
 }
+
+
+/* ---------------- phone check with a one-time code ----------------
+   Demo: the code is made here and shown on screen. In Phase 2 a server
+   function sends it on WhatsApp (Meta authentication template) and checks it;
+   the code never reaches the browser. Same limits apply there. */
+const otp = { phone: null, code: null, expires: 0, tries: 0, sends: [], verified: false, timer: null };
+const OTP_TTL = 5 * 60 * 1000, OTP_MAX_TRIES = 5, OTP_MAX_SENDS = 3, OTP_WINDOW = 10 * 60 * 1000, RESEND_AFTER = 30;
+const cleanPhone = v => v.replace(/\D/g, '').replace(/^91(?=\d{10}$)/, '').replace(/^0/, '');
+function otpMsg(text, bad) { const m = $('#otpMsg'); m.textContent = text; m.classList.toggle('bad', !!bad); }
+function setVerified(on) {
+  otp.verified = on;
+  $('#verified').hidden = !on; $('#sendCode').hidden = on; if (on) $('#codeRow').hidden = true;
+  $('#otpDemo').hidden = true; renderCard();
+}
+function startResendTimer() {
+  clearInterval(otp.timer); let left = RESEND_AFTER; const b = $('#resendCode');
+  b.disabled = true; b.textContent = `Resend in ${left}s`;
+  otp.timer = setInterval(() => { left--; if (left <= 0) { clearInterval(otp.timer); b.disabled = false; b.textContent = 'Resend'; } else b.textContent = `Resend in ${left}s`; }, 1000);
+}
+function sendCode() {
+  const f = $('#details'), phone = cleanPhone(f.phone.value);
+  if (!/^[6-9]\d{9}$/.test(phone)) { f.phone.setAttribute('aria-invalid', true); otpMsg('Enter a 10-digit mobile number first, for example 98765 43210.', true); f.phone.focus(); return; }
+  f.phone.setAttribute('aria-invalid', false);
+  const now = Date.now(); otp.sends = otp.sends.filter(t => now - t < OTP_WINDOW);
+  if (otp.sends.length >= OTP_MAX_SENDS) { otpMsg('Too many codes asked for. Please try again in 10 minutes, or call the salon.', true); return; }
+  otp.sends.push(now);
+  otp.phone = phone; otp.tries = 0; otp.expires = now + OTP_TTL;
+  otp.code = String(crypto.getRandomValues(new Uint32Array(1))[0] % 1000000).padStart(6, '0');
+  $('#codeRow').hidden = false; $('#sendCode').textContent = 'Send a new code';
+  f.code.value = ''; f.code.focus();
+  otpMsg(`Code sent to +91 ${phone.slice(0, 5)} ${phone.slice(5)} on WhatsApp. It works for 5 minutes.`);
+  const demo = $('#otpDemo'); demo.hidden = false;
+  demo.innerHTML = `Demo only: your code is <b>${otp.code}</b>. On the live site it arrives on WhatsApp.`;
+  startResendTimer();
+}
+function verifyCode() {
+  const f = $('#details'), code = f.code.value.replace(/\D/g, '');
+  if (!otp.code) return otpMsg('Send a code first.', true);
+  if (Date.now() > otp.expires) { otp.code = null; return otpMsg('That code has expired. Send a new one.', true); }
+  if (otp.tries >= OTP_MAX_TRIES) { otp.code = null; return otpMsg('Too many wrong tries. Send a new code.', true); }
+  otp.tries++;
+  if (code.length !== 6 || code !== otp.code) {
+    f.code.setAttribute('aria-invalid', true);
+    const left = OTP_MAX_TRIES - otp.tries;
+    return otpMsg(left ? `That code doesn't match. ${left} ${left === 1 ? 'try' : 'tries'} left.` : 'Too many wrong tries. Send a new code.', true);
+  }
+  f.code.setAttribute('aria-invalid', false); otp.code = null;
+  otpMsg('Number verified.'); setVerified(true);
+}
+$('#sendCode').addEventListener('click', sendCode);
+$('#resendCode').addEventListener('click', sendCode);
+$('#verifyCode').addEventListener('click', verifyCode);
+$('#details').code.addEventListener('input', e => { e.target.value = e.target.value.replace(/\D/g, '').slice(0, 6); if (e.target.value.length === 6) verifyCode(); });
+$('#details').code.addEventListener('keydown', e => { if (e.key === 'Enter') { e.preventDefault(); verifyCode(); } });
+$('#details').phone.addEventListener('input', e => {
+  // a different number needs a new check
+  if (otp.verified && cleanPhone(e.target.value) !== otp.phone) { setVerified(false); otpMsg(''); $('#sendCode').textContent = 'Send code to WhatsApp'; }
+});
+$('#details').name.addEventListener('input', () => renderCard());
+$('#details').addEventListener('submit', e => e.preventDefault());
 
 $('#reset').addEventListener('click', () => { localStorage.removeItem(KEY); location.reload(); });
 renderAll();

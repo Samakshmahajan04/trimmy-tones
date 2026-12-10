@@ -16,7 +16,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Josefin+Sans:wght@200;300;400;600&family=Pinyon+Script&family=Figtree:wght@400;500;600&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="book.css?v=8">
+<link rel="stylesheet" href="book.css?v=9">
 </head>
 <body>
 
@@ -74,8 +74,20 @@
           <input name="name" autocomplete="name" required maxlength="60">
         </label>
         <label>WhatsApp number
-          <span class="phone"><span aria-hidden="true">+91</span><input name="phone" inputmode="numeric" autocomplete="tel-national" required maxlength="14" placeholder="10-digit mobile number"></span>
+          <span class="phone"><span aria-hidden="true">+91</span><input name="phone" inputmode="numeric" autocomplete="tel-national" required maxlength="14" placeholder="10-digit mobile number"><span class="verified" id="verified" hidden>Verified</span></span>
         </label>
+        <div class="otp wide" id="otp">
+          <button type="button" class="otp-send" id="sendCode">Send code to WhatsApp</button>
+          <div class="otp-row" id="codeRow" hidden>
+            <label>6-digit code
+              <input name="code" inputmode="numeric" autocomplete="one-time-code" maxlength="6" placeholder="••••••">
+            </label>
+            <button type="button" class="otp-verify" id="verifyCode">Verify</button>
+            <button type="button" class="otp-link" id="resendCode" disabled>Resend</button>
+          </div>
+          <p class="otp-msg" id="otpMsg" role="status"></p>
+          <p class="otp-demo" id="otpDemo" hidden></p>
+        </div>
         <label class="wide"><span>Anything we should know? <span class="opt">Optional</span></span>
           <textarea name="notes" rows="2" maxlength="300" placeholder="For example, allergies or a reference photo you'll bring"></textarea>
         </label>
@@ -86,7 +98,9 @@
             <span><strong>Pay at the salon</strong><small>Cash, UPI or card after your visit</small></span></label>
           <label class="payopt is-off"><input type="radio" name="pay" value="online" disabled>
             <span><strong>Pay now online</strong><small>UPI or card, coming soon</small></span></label>
+          <p class="adv-note" id="advNote" hidden>Party and bridal makeup need payment in advance to hold your date. Until online payment is switched on, the salon will send you a payment link on WhatsApp.</p>
         </fieldset>
+        <p class="policy wide">You can cancel or change your booking up to 1 hour before your time.</p>
         <p class="err wide" id="err" role="alert"></p>
       </form>
     </section>
@@ -121,7 +135,7 @@
   <span class="demo">Preview: bookings are saved on this device only. The admin panel and WhatsApp messages are being built next. <button type="button" id="reset">Reset demo bookings</button></span>
 </footer>
 
-<script type="module" src="booking/book.js?v=2"></script>
+<script type="module" src="booking/book.js?v=3"></script>
 <script src="pwa.js?v=1" defer></script>
 </body>
 </html>

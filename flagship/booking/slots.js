@@ -4,7 +4,9 @@
 
    Rules
    - A booking holds a team member for the full time of each service.
-   - Several services run one after another (haircut 30 + beard 15 = 45 min).
+   - Several services run one after another (hair cut 30 + beard 20). The salon
+     times some pairs as one (cut + beard 45, manicure + pedicure 90): see timed().
+   - After a booking, the next start time is the minute it ends.
    - Each service goes to someone with the right skill. With a chosen stylist,
      they do every service they are able to; the rest go to whoever is free.
    - Two bookings for the same person may not overlap, with a clean-up
@@ -88,8 +90,17 @@ export function availableSlots({ date, items, staff, bookings, pref, settings, n
     const nowMin = now.getHours() * 60 + now.getMinutes() + settings.leadMinutes;
     first = Math.max(first, Math.ceil(nowMin / settings.step) * settings.step);
   }
+  // Start times: the regular grid for an empty diary, plus the exact minute each
+  // existing booking ends. So after a 9:30 visit of 50 min, 10:20 is offered,
+  // not 10:30: no time is wasted between clients.
+  const starts = new Set();
+  for (let t = first; t < settings.close; t += settings.step) starts.add(t);
+  for (const list of busy.values()) for (const [, e] of list) {
+    const t = e + settings.buffer;
+    if (t >= first && t < settings.close) starts.add(t);
+  }
   const out = [];
-  for (let t = first; t < settings.close; t += settings.step) {
+  for (const t of [...starts].sort((a, b) => a - b)) {
     const plan = planAt({ start: t, items, staff, busy, pref, settings });
     if (plan) out.push({ start: t, end: plan[plan.length - 1].end, plan });
   }

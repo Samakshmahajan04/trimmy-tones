@@ -2,9 +2,9 @@
    Pages: network first, fall back to the saved copy (always fresh when online).
    Files (css, js, images, fonts): saved copy first, refreshed in the background.
    Bump VERSION on every release so old files are cleared. */
-const VERSION = 'tt-v5';
+const VERSION = 'tt-v6';
 const SHELL = [
-  './book.html', './book.css?v=8', './booking/book.js?v=2', './booking/catalog.js?v=1', './booking/slots.js?v=1',
+  './book.html', './book.css?v=9', './booking/book.js?v=3', './booking/catalog.js?v=2', './booking/slots.js?v=2',
   './logo/trimy-tomees-monogram.svg', './app/icon-192.png', './manifest.webmanifest',
 ];
 
