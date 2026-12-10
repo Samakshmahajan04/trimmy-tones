@@ -3,7 +3,7 @@
   "short_name": "Trimy Tomees",
   "description": "Book your visit to Trimy Tomees, luxury unisex salon in Udhampur.",
   "id": "./book.html",
-  "start_url": "./book.html?source=app",
+  "start_url": "./index.html?source=app",
   "scope": "./",
   "display": "standalone",
   "orientation": "portrait",
