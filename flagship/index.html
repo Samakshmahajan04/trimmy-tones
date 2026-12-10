@@ -4,8 +4,8 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>Trimy Tomees · Luxury Unisex Salon, Udhampur</title>
-<meta name="description" content="Trimy Tomees, luxury unisex salon in Udhampur. Your signature look, our luxury touch.">
-<meta name="theme-color" content="#F6D5DE">
+<meta name="description" content="Trimy Tomees, luxury unisex salon at Golmela Chowk, Udhampur. Hair, colour, skin, nails and glam for women and men. Book online.">
+<meta name="theme-color" content="#FDEEF3">
 <link rel="icon" href="logo/trimy-tomees-monogram.svg" type="image/svg+xml">
 <link rel="manifest" href="manifest.webmanifest">
 <link rel="apple-touch-icon" href="app/apple-touch-icon.png">
@@ -15,8 +15,10 @@
 <meta name="apple-mobile-web-app-status-bar-style" content="default">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Josefin+Sans:wght@200;300;400;600&family=Pinyon+Script&family=Figtree:wght@400;500;600&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="style.css?v=6">
+<link href="https://fonts.googleapis.com/css2?family=Josefin+Sans:wght@200;300;400;600&family=Pinyon+Script&family=Figtree:wght@400;500;600&family=Bodoni+Moda:ital,opsz,wght@0,6..96,400..900;1,6..96,400..900&family=Instrument+Sans:wght@400;500;600&family=IBM+Plex+Mono:wght@400;500&family=Tiro+Devanagari+Hindi&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="intro.css?v=4">
+<link rel="stylesheet" href="magazine.css?v=8">
+<script>document.documentElement.classList.add('js')</script>
 </head>
 <body class="is-intro">
 
@@ -29,151 +31,383 @@
   <button class="skip" id="skip" type="button">Skip intro</button>
 </div>
 
-<header class="nav" id="nav">
+<header class="nav solid" id="nav">
   <a href="#top" class="nav-mark" aria-label="Trimy Tomees home">
     <svg viewBox="0 0 400 300" aria-hidden="true"><use href="#tt"/></svg>
   </a>
   <nav class="nav-links" aria-label="Main">
-    <a href="#inside">The salon</a>
-    <a href="#menu">Menu</a>
-    <a href="#signature">Bridal</a>
-    <a href="#visit">Visit</a>
+    <a href="#services" data-link>Services</a>
+    <a href="#prices" data-link>Menu</a>
+    <a href="#bridal" data-link>Glam</a>
+    <a href="#book" data-link>Visit</a>
   </nav>
   <a class="btn btn-small" href="book.html">Book</a>
 </header>
 
 <main id="top">
 
-  <!-- HERO: the reception wall, framed by a living blossom arch -->
-  <section class="hero" id="hero">
-    <div class="hero-pin">
-      <div class="wall" id="wall">
-        <div class="wall-grain"></div>
-        <h1 class="wordmark" id="wordmark" aria-label="Trimy Tomees">
-          <span class="wm-letters">Trimy&ensp;Tomees</span>
-        </h1>
-        <p class="tagline" id="tagline">Your Signature Look, Our Luxury Touch</p>
+<div class="mag" id="mag">
+
+<!-- ===================== COVER ===================== -->
+<section class="cover" id="cover">
+  <div class="cover-top hero-fade">
+    <span class="mono">Luxury Unisex Salon</span>
+    <span class="mono center">Hair · Colour · Skin · Nails · Glam</span>
+    <span class="mono right">Golmela Chowk, Udhampur</span>
+  </div>
+
+  <h1 class="masthead" aria-label="Trimy Tomees"><span class="line"><span>Trimy <i>Tomees</i></span></span></h1>
+
+  <div class="cover-grid">
+    <div class="cover-lines left hero-fade">
+      <a href="#bridal" class="cl" data-link>
+        <span class="mono pink">Glam Artistry</span>
+        <h3>The Signature HD look</h3>
+        <p>Party, HD and Signature HD makeup for your biggest days.</p>
+      </a>
+      <a href="#prices" class="cl" data-link data-tab="men">
+        <span class="mono">Men</span>
+        <h3>The Signature Style cut</h3>
+        <p>Cut, beard and a head massage, booked in one go.</p>
+      </a>
+      <p class="hindi">सुंदरता,<br>आपके अंदाज़ में।</p>
+    </div>
+
+    <figure class="cover-photo" id="heroArch">
+      <img src="../images/bride-close.jpg" alt="Bride with traditional jewellery and makeup">
+    </figure>
+
+    <div class="cover-lines right hero-fade">
+      <a href="#prices" class="cl" data-link data-tab="skin">
+        <span class="mono">Skin</span>
+        <h3>Korean glass facial</h3>
+        <p>New on our facial menu, with Hydra, Age Lock and O3+.</p>
+      </a>
+      <figure class="inset hero-pop" data-depth="1.4">
+        <img src="../images/men-fade.jpg" alt="Man with a sharp low fade haircut and trimmed beard">
+        <figcaption class="mono">The Men’s Chair</figcaption>
+      </figure>
+    </div>
+
+    <a href="book.html" class="sticker hero-pop" data-depth="-1.2">
+      <span>Book</span><b>online</b><span>in a minute</span>
+    </a>
+  </div>
+
+  <div class="cover-foot hero-fade">
+    <span class="mono">Scroll to explore ↓</span>
+    <span></span>
+    <span class="mono right">Open every day · 10 AM – 8 PM</span>
+  </div>
+</section>
+
+<div class="ticker" aria-hidden="true">
+  <div class="ticker-track" id="marquee">
+    <div><span>Your signature look, our luxury touch</span><b>✦</b><span>Book online in a minute</span><b>✦</b><span>Women · Men · Glam</span><b>✦</b><span>Walk-ins welcome</span><b>✦</b><span>Golmela Chowk, Udhampur</span><b>✦</b></div>
+    <div><span>Your signature look, our luxury touch</span><b>✦</b><span>Book online in a minute</span><b>✦</b><span>Women · Men · Glam</span><b>✦</b><span>Walk-ins welcome</span><b>✦</b><span>Golmela Chowk, Udhampur</span><b>✦</b></div>
+  </div>
+</div>
+
+<!-- ===================== EDITOR'S LETTER ===================== -->
+<section class="letter">
+  <div class="wrap letter-grid">
+    <figure class="letter-photo">
+      <div class="img-reveal"><img src="../client/IMG_5612.jpg" alt="The blossom arch and reception at Trimy Tomees" data-parallax></div>
+      <figcaption class="mono">The studio, Golmela Chowk, Udhampur</figcaption>
+    </figure>
+    <div class="letter-body">
+      <span class="mono">From the founder</span>
+      <h2 class="h2"><span class="line"><span>Dear <i>Udhampur,</i></span></span></h2>
+      <div class="cols reveal-up">
+        <p class="dropcap">We built Trimy Tomees as a luxury salon for everyone in town: women and men, a quick trim or a full glam day, all with the same care.</p>
+        <p>We painted the walls baby pink, hung a wall of paper roses and put blossoms over the door. Book online, see your price before you come, and your chair will be ready. Come in and sit down.</p>
       </div>
-      <div class="hero-foot">
-        <p>Luxury unisex salon in Udhampur</p>
-        <div class="hero-ctas">
-          <a class="btn" href="book.html">Book a visit</a>
-          <a class="btn btn-ghost" href="#menu">See the menu</a>
+      <div class="sign reveal-up">
+        <svg viewBox="0 0 220 60" aria-hidden="true"><path d="M8 42c18-26 30-30 34-20s-10 26-2 24 22-34 30-30-8 28 2 26 18-22 26-20 0 18 8 16 22-14 34-14 26 6 40 2" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>
+        <span class="mono">Founder, Trimy Tomees</span>
+      </div>
+    </div>
+  </div>
+  <div class="wrap">
+    <p class="pullquote" id="manifesto">“Your signature look, our luxury touch.”</p>
+  </div>
+</section>
+
+<!-- ===================== CONTENTS ===================== -->
+<section class="contents" id="services">
+  <div class="wrap">
+    <div class="sec-head">
+      <h2 class="h2"><span class="line"><span>Our <i>Services</i></span></span></h2>
+      <p class="reveal-up">Everything under one roof, for women and men. Tap a service to see the menu.</p>
+    </div>
+    <div class="sv-list" id="svList">
+      <a href="#prices" class="sv reveal-up" data-link data-img="0" data-tab="women"><span class="n">01</span><h3>Hair &amp; <i>Colour</i></h3><span class="desc">Diva Edit cuts · colour · balayage · keratin · spa</span><span class="pg mono">View →</span></a>
+      <a href="#prices" class="sv reveal-up" data-link data-img="1" data-tab="men"><span class="n">02</span><h3>The Men’s <i>Chair</i></h3><span class="desc">Signature cut · beard · head massage · trimming</span><span class="pg mono">View →</span></a>
+      <a href="#prices" class="sv reveal-up" data-link data-img="2" data-tab="skin"><span class="n">03</span><h3>Skin &amp; <i>Glow</i></h3><span class="desc">Cleanups · facials · bleach and D-Tan · polishing</span><span class="pg mono">View →</span></a>
+      <a href="#prices" class="sv reveal-up" data-link data-img="3" data-tab="women"><span class="n">04</span><h3>Wax &amp; <i>Threading</i></h3><span class="desc">Sugar or Rica wax · brows · full body</span><span class="pg mono">View →</span></a>
+      <a href="#prices" class="sv reveal-up" data-link data-img="4" data-tab="glam"><span class="n">05</span><h3>Hands &amp; <i>Feet</i></h3><span class="desc">Pedicure · manicure · acrylic and bridal nails</span><span class="pg mono">View →</span></a>
+      <a href="#bridal" class="sv reveal-up" data-link data-img="5"><span class="n">06</span><h3>Glam <i>Artistry</i></h3><span class="desc">Party · HD · Signature HD makeup</span><span class="pg mono">View →</span></a>
+    </div>
+  </div>
+  <div class="hover-img" id="hoverImg" aria-hidden="true">
+    <img src="../images/woman-hair.jpg" alt="">
+    <img src="../images/barber-pink.jpg" alt="">
+    <img src="../images/woman-skin.jpg" alt="">
+    <img src="../images/facial.jpg" alt="">
+    <img src="../images/nails.jpg" alt="">
+    <img src="../images/bride-pink.jpg" alt="">
+  </div>
+</section>
+
+<!-- ===================== THE MENU (no prices: they show in booking) ===================== -->
+<section class="rates" id="prices">
+  <div class="wrap rates-grid">
+    <div class="paper" id="rateCard">
+      <div class="paper-head">
+        <span class="mono">Trimy Tomees · Udhampur</span>
+        <span class="mono">Menu 2026</span>
+      </div>
+      <h2 class="paper-title">The Menu <span class="hindi">मेन्यू</span></h2>
+
+      <div class="tabs" id="tabs">
+        <span class="tab-pill" id="tabPill"></span>
+        <button class="tab active" data-t="women">Her</button>
+        <button class="tab" data-t="men">Him</button>
+        <button class="tab" data-t="skin">Skin</button>
+        <button class="tab" data-t="glam">Nails &amp; Glam</button>
+      </div>
+
+      <div class="menu active" id="menu-women">
+        <div class="item"><div><h4>The Diva Edit</h4><small>Signature, princess and maintenance cuts</small></div><span class="dots"></span><span class="tag">Hair</span></div>
+        <div class="item"><div><h4>Signature Colour Experience</h4><small>Global, highlights, balayage, ombre, root touch-up</small></div><span class="dots"></span><span class="tag">Colour</span></div>
+        <div class="item"><div><h4>Royal Hair Rejuvenation</h4><small>Keratin, botox, smoothening, kera smooth</small></div><span class="dots"></span><span class="tag">Treatment</span></div>
+        <div class="item"><div><h4>Hair Spa</h4><small>Enrich, Schwarzkopf, Elements</small></div><span class="dots"></span><span class="tag">Care</span></div>
+        <div class="item"><div><h4>Styling</h4><small>Ironing, curls, hair do, blow dry</small></div><span class="dots"></span><span class="tag">Style</span></div>
+        <div class="item"><div><h4>Skin Smooth Wax Rituals</h4><small>Sugar or Rica wax, threading</small></div><span class="dots"></span><span class="tag">Wax</span></div>
+      </div>
+      <div class="menu" id="menu-men">
+        <div class="item"><div><h4>Signature Style Cut</h4><small>Cut and finish</small></div><span class="dots"></span><span class="tag">Hair</span></div>
+        <div class="item"><div><h4>Beard or Shave</h4><small>Shape-up, shave, beard colour</small></div><span class="dots"></span><span class="tag">Beard</span></div>
+        <div class="item"><div><h4>Head Massage</h4><small>The add-on everyone asks for</small></div><span class="dots"></span><span class="tag">Relax</span></div>
+        <div class="item"><div><h4>Trimming, Signature Finish</h4><small>Front, back, arms, legs, full body</small></div><span class="dots"></span><span class="tag">Body</span></div>
+        <div class="item"><div><h4>Royal Skin Smoothing</h4><small>Waxing, face to full body</small></div><span class="dots"></span><span class="tag">Wax</span></div>
+        <div class="item"><div><h4>Instant Skin Refresh</h4><small>Cleanups, D-Tan and Power Glow</small></div><span class="dots"></span><span class="tag">Skin</span></div>
+      </div>
+      <div class="menu" id="menu-skin">
+        <div class="item"><div><h4>Quick Radiance Rituals</h4><small>Lotus, O3+, VLCC, Nature Essence cleanups</small></div><span class="dots"></span><span class="tag">Cleanup</span></div>
+        <div class="item"><div><h4>Glow Up Facials</h4><small>Kanpeki, Hydra, Age Lock, O2C2, Ozone, Korean glass</small></div><span class="dots"></span><span class="tag">Facial</span></div>
+        <div class="item"><div><h4>Radiance Reset Therapy</h4><small>Oxy, O3+ and Sara bleach and D-Tan</small></div><span class="dots"></span><span class="tag">Tone</span></div>
+        <div class="item"><div><h4>Head to Toe Revival</h4><small>Full body bleach, D-Tan, polishing</small></div><span class="dots"></span><span class="tag">Body</span></div>
+        <div class="item"><div><h4>Back Clean-up</h4><small>And arms polishing</small></div><span class="dots"></span><span class="tag">Body</span></div>
+      </div>
+      <div class="menu" id="menu-glam">
+        <div class="item"><div><h4>Signature Head &amp; Foot Therapy</h4><small>Basic, advance and luxury pedicure and manicure</small></div><span class="dots"></span><span class="tag">Hands &amp; feet</span></div>
+        <div class="item"><div><h4>Nail Lounge</h4><small>Acrylic extensions, bridal nails, polish change</small></div><span class="dots"></span><span class="tag">Nails</span></div>
+        <div class="item"><div><h4>Party Makeup</h4><small>For evenings and functions</small></div><span class="dots"></span><span class="tag">Glam</span></div>
+        <div class="item"><div><h4>HD Makeup</h4><small>Camera-ready finish</small></div><span class="dots"></span><span class="tag">Glam</span></div>
+        <div class="item"><div><h4>Signature HD</h4><small>Our fullest glam look</small></div><span class="dots"></span><span class="tag">Glam</span></div>
+      </div>
+
+      <div class="paper-cta">
+        <p>Prices show when you choose your services in booking, with the time your visit takes.</p>
+        <a href="book.html" class="btn btn-dark" data-magnetic>See prices and book →</a>
+      </div>
+      <div class="paper-foot">
+        <span class="mono">For women and men · Premium products</span>
+        <svg class="stamp" viewBox="0 0 120 120" aria-hidden="true">
+          <defs><path id="stampC" d="M60,60 m-44,0 a44,44 0 1,1 88,0 a44,44 0 1,1 -88,0"/></defs>
+          <circle cx="60" cy="60" r="56" fill="none" stroke="currentColor" stroke-width="1.5"/>
+          <circle cx="60" cy="60" r="32" fill="none" stroke="currentColor" stroke-width="1"/>
+          <text font-family="IBM Plex Mono" font-size="8.4" letter-spacing="1.6"><textPath href="#stampC" textLength="272">YOUR SIGNATURE LOOK · OUR LUXURY TOUCH ·</textPath></text>
+          <text x="60" y="68" text-anchor="middle" font-family="Bodoni Moda" font-style="italic" font-size="22">TT</text>
+        </svg>
+      </div>
+    </div>
+
+    <aside class="rates-side">
+      <figure>
+        <div class="img-reveal"><img src="../client/IMG_5617.jpg" alt="The paper rose wall inside Trimy Tomees" data-parallax></div>
+        <figcaption class="mono">The rose wall, inside the studio</figcaption>
+      </figure>
+      <div class="note reveal-up">
+        <span class="mono pink">Good to know</span>
+        <p>Not sure what to choose? Book the closest service and add a note. We’ll guide you at the chair.</p>
+      </div>
+    </aside>
+  </div>
+</section>
+
+<!-- ===================== GLAM FEATURE ===================== -->
+<section class="feature" id="bridal">
+  <div class="wrap feature-grid">
+    <figure class="feature-photo">
+      <div class="img-reveal"><img src="../images/bride-red.jpg" alt="Bride in a red and gold lehenga" data-parallax></div>
+      <figure class="feature-inset"><img src="../images/nails.jpg" alt="Manicured nails"></figure>
+    </figure>
+    <div class="feature-body">
+      <span class="mono pink">Glam Artistry</span>
+      <h2 class="h2"><span class="line"><span>Your big-day</span></span><span class="line"><span><i>glow</i></span></span></h2>
+      <p class="deck reveal-up">A big-day look starts weeks before. Here is the plan we suggest, built from our own menu.</p>
+      <ol class="timeline">
+        <li class="reveal-up"><span class="when mono">30 days before</span><span class="what">A Glow Up facial and a hair spa, so skin and hair settle in time.</span></li>
+        <li class="reveal-up"><span class="when mono">7 days before</span><span class="what">Full body polishing, waxing and threading.</span></li>
+        <li class="reveal-up"><span class="when mono">2 days before</span><span class="what">Luxury pedicure and manicure, or bridal nails.</span></li>
+        <li class="reveal-up"><span class="when mono">The day</span><span class="what">Signature HD makeup with a hair do.</span></li>
+      </ol>
+      <div class="feature-cta reveal-up">
+        <a href="book.html" class="btn btn-light" data-magnetic>Book your glam →</a>
+        <span class="mono">Party · HD · Signature HD</span>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ===================== OUR WORK ===================== -->
+<section class="lookbook" id="lookbook">
+  <div class="lookbook-pin">
+    <div class="wrap lb-head">
+      <div>
+        <span class="mono">Our Work</span>
+        <h2 class="h2"><span class="line"><span>Seen in <i>Udhampur</i></span></span></h2>
+      </div>
+      <div class="lb-progress"><i id="lbBar"></i></div>
+    </div>
+    <div class="lb-track" id="lbTrack">
+      <figure class="lb-card"><img src="../images/men-fade.jpg" alt="Low fade haircut"><figcaption><span class="mono">Look 01</span><b>The Signature Cut</b></figcaption></figure>
+      <figure class="lb-card"><img src="../images/bride-pink.jpg" alt="Bride in pink lehenga"><figcaption><span class="mono">Look 02</span><b>Signature HD</b></figcaption></figure>
+      <figure class="lb-card"><img src="../client/IMG_5615.jpg" alt="Pink blossom arch around the salon doorway"><figcaption><span class="mono">Look 03</span><b>The Blossom Doorway</b></figcaption></figure>
+      <figure class="lb-card"><img src="../images/woman-hair.jpg" alt="Long natural hair"><figcaption><span class="mono">Look 04</span><b>Long &amp; Loose</b></figcaption></figure>
+      <figure class="lb-card"><img src="../images/men-beard.jpg" alt="Shaped full beard"><figcaption><span class="mono">Look 05</span><b>Full Beard, Sharp Line</b></figcaption></figure>
+      <figure class="lb-card"><img src="../images/nails.jpg" alt="Manicured nails"><figcaption><span class="mono">Look 06</span><b>Nail Lounge</b></figcaption></figure>
+      <figure class="lb-card"><img src="../images/saree.jpg" alt="Woman in silk saree with gold jewellery"><figcaption><span class="mono">Look 07</span><b>Festive Silk</b></figcaption></figure>
+      <div class="lb-card end"><div><span class="mono">Look 08</span><h3>Yours,<br><i>next.</i></h3><a href="book.html" class="btn btn-light" data-magnetic>Book a visit →</a></div></div>
+    </div>
+  </div>
+</section>
+
+<!-- ===================== MEET THE HANDS ===================== -->
+<section class="team" id="team">
+  <div class="wrap">
+    <div class="sec-head">
+      <h2 class="h2"><span class="line"><span>Meet the <i>hands</i></span></span></h2>
+      <p class="reveal-up">The people behind the chair. Choose your favourite when you book.</p>
+    </div>
+    <div class="team-grid">
+      <article class="member reveal-up"><div class="m-photo"><img src="../images/barber-cut.jpg" alt="Barber at work"></div><span class="mono">Men’s Chair</span><h3>Cuts &amp; beards</h3><p>Signature cuts, beard work, trimming and head massage.</p></article>
+      <article class="member reveal-up"><div class="m-photo"><img src="../images/blowdry.jpg" alt="Hair being blow-dried"></div><span class="mono">Hair &amp; Colour</span><h3>The Diva Edit</h3><p>Cuts, colour, keratin and hair spa.</p></article>
+      <article class="member reveal-up"><div class="m-photo"><img src="../images/woman-skin.jpg" alt="Glowing skin portrait"></div><span class="mono">Skin</span><h3>Facials &amp; glow</h3><p>Cleanups, facials, D-Tan, waxing and threading.</p></article>
+      <article class="member reveal-up"><div class="m-photo"><img src="../images/makeup.jpg" alt="Makeup being applied"></div><span class="mono">Glam &amp; Nails</span><h3>Makeup &amp; nails</h3><p>Party and HD makeup, pedicure, manicure and extensions.</p></article>
+    </div>
+  </div>
+</section>
+
+<!-- ===================== HOUSE RULES ===================== -->
+<section class="rules">
+  <div class="wrap rules-grid">
+    <div class="rules-head">
+      <span class="mono">Our Promise</span>
+      <h2 class="h2"><span class="line"><span>House</span></span><span class="line"><span><i>Rules</i></span></span></h2>
+    </div>
+    <ol class="rules-list">
+      <li class="reveal-up"><span class="n">01</span><p>A fresh towel and clean tools for every client. <i>No exceptions.</i></p></li>
+      <li class="reveal-up"><span class="n">02</span><p>You see your price <i>before</i> you book, not after.</p></li>
+      <li class="reveal-up"><span class="n">03</span><p>Your time is held for you. <i>No double bookings.</i></p></li>
+      <li class="reveal-up"><span class="n">04</span><p>Women and men, <i>same care,</i> same luxury.</p></li>
+      <li class="reveal-up"><span class="n">05</span><p>Confirmation and reminders come on WhatsApp. <i>Nothing to remember.</i></p></li>
+    </ol>
+  </div>
+</section>
+
+<!-- ===================== LETTERS ===================== -->
+<section class="letters" id="reviews">
+  <div class="wrap">
+    <div class="sec-head">
+      <h2 class="h2"><span class="line"><span>What clients <i>say</i></span></span></h2>
+      <p class="reveal-up">Your Google reviews will appear here. <span class="sample">Sample reviews</span></p>
+    </div>
+    <div class="letters-grid">
+      <blockquote class="clip"><span class="mono">Keratin</span><p>Months later my hair still behaves. My mother has booked hers now.</p><cite>Sample review</cite></blockquote>
+      <blockquote class="clip"><span class="mono">Men’s Chair</span><p>Sharp cut, proper head massage, and they actually listened.</p><cite>Sample review</cite></blockquote>
+      <blockquote class="clip"><span class="mono">Signature HD</span><p>On the day, I looked exactly like I had hoped. The pink room is gorgeous too.</p><cite>Sample review</cite></blockquote>
+    </div>
+  </div>
+</section>
+
+<!-- ===================== BOOK ===================== -->
+<section class="book" id="book">
+  <div class="wrap book-grid">
+    <div class="book-info">
+      <span class="mono">Visit Us</span>
+      <h2 class="h2"><span class="line"><span>Reserve</span></span><span class="line"><span><i>your chair</i></span></span></h2>
+      <p class="reveal-up">Book online in about a minute, or simply walk in.</p>
+      <dl class="info reveal-up">
+        <div><dt class="mono">Address</dt><dd>Golmela Chowk, National Highway, Udhampur</dd></div>
+        <div><dt class="mono">Hours</dt><dd>Every day, 10 AM – 8 PM <span class="status mono" data-status><i></i><span>Open now</span></span></dd></div>
+        <div><dt class="mono">Call</dt><dd><a href="tel:+916005961356">+91 60059 61356</a></dd></div>
+        <div><dt class="mono">Instagram</dt><dd><a href="https://www.instagram.com/trimy_tomees/" target="_blank" rel="noopener">@trimy_tomees</a></dd></div>
+      </dl>
+      <a class="map reveal-up" href="https://www.google.com/maps/search/?api=1&query=Trimy+Tomees+Golmela+Chowk+Udhampur" target="_blank" rel="noopener">
+        <svg class="map-art" viewBox="0 0 400 200" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
+          <path d="M-10 150 C 80 120, 120 160, 210 110 S 340 60, 420 80" fill="none" stroke="currentColor" stroke-width="10" opacity=".14"/>
+          <path d="M60 -10 C 90 60, 70 120, 130 210" fill="none" stroke="currentColor" stroke-width="6" opacity=".12"/>
+          <path d="M260 -10 C 250 70, 300 130, 280 210" fill="none" stroke="currentColor" stroke-width="6" opacity=".12"/>
+          <path d="M-10 60 L 420 40" fill="none" stroke="currentColor" stroke-width="3" opacity=".1"/>
+        </svg>
+        <span class="pin" aria-hidden="true"></span>
+        <span class="map-label"><span class="mono">Golmela Chowk, Udhampur</span><b>Open in Google Maps ↗</b></span>
+      </a>
+    </div>
+
+    <div class="token invite reveal-up">
+      <div class="stub">
+        <span class="mono">Book</span>
+        <b>Trimy Tomees</b>
+        <span class="mono">Online</span>
+      </div>
+      <div class="token-body">
+        <h3>Book your visit</h3>
+        <p>Choose as many services as you like. We find a time when your stylist is free for all of it.</p>
+        <ol>
+          <li><span>i.</span>Pick your services and see your price</li>
+          <li><span>ii.</span>Choose a day and a free time</li>
+          <li><span>iii.</span>Get your confirmation on WhatsApp</li>
+        </ol>
+        <div class="btns">
+          <a href="book.html" class="btn btn-dark" data-magnetic>Book a visit →</a>
+          <a href="tel:+916005961356" class="btn btn-outline">Call the salon</a>
         </div>
       </div>
-      <p class="step-in" id="stepIn" aria-hidden="true">Step inside</p>
-      <p class="hero-hint" id="hint">Scroll to walk through the arch</p>
     </div>
-  </section>
+  </div>
+</section>
 
-  <!-- INSIDE: real photos, arch-framed, horizontal walk -->
-  <section class="inside" id="inside">
-    <div class="inside-pin">
-      <div class="inside-intro">
-        <h2>The room you'll sit in</h2>
-        <p>Baby-pink chairs, a blossom arch at the door and gold on walnut at the desk. Every photo here is our own salon.</p>
-      </div>
-      <div class="track" id="track">
-        <figure class="arch-frame"><div class="arch-img"><img src="../client/IMG_5613.jpg" alt="Reception desk with gold Trimy Tomees lettering on a walnut wall"></div><figcaption>The front desk</figcaption></figure>
-        <figure class="arch-frame tall"><div class="arch-img"><img src="../client/IMG_5615.jpg" alt="Pink blossom arch around the doorway to the styling floor"></div><figcaption>The blossom doorway</figcaption></figure>
-        <figure class="arch-frame"><div class="arch-img"><img src="../client/IMG_5612.jpg" alt="Blossom arch beside the pink reception counter and velvet chair"></div><figcaption>Where you wait</figcaption></figure>
-        <figure class="arch-frame tall"><div class="arch-img"><img src="../client/IMG_5614.jpg" alt="Line drawing of a woman painted inside an arch on the salon wall"></div><figcaption>Our wall portrait</figcaption></figure>
-        <figure class="arch-frame"><div class="arch-img"><img src="../client/IMG_5617.jpg" alt="White paper rose wall leading to the pedicure and spa corner"></div><figcaption>The spa corner</figcaption></figure>
+
+<!-- ===================== BACK COVER ===================== -->
+<footer>
+  <div class="wrap">
+    <div class="foot-top">
+      <p class="foot-line">Ready for your <i>signature look?</i><br>We saved you a chair.</p>
+      <div class="foot-cols">
+        <div><h5 class="mono">Explore</h5><ul><li><a href="#services" data-link>Services</a></li><li><a href="#prices" data-link>The Menu</a></li><li><a href="#bridal" data-link>Glam</a></li><li><a href="book.html">Book</a></li></ul></div>
+        <div><h5 class="mono">Follow</h5><ul><li><a href="https://www.instagram.com/trimy_tomees/" target="_blank" rel="noopener">Instagram</a></li><li><a href="https://www.google.com/maps/search/?api=1&query=Trimy+Tomees+Udhampur" target="_blank" rel="noopener">Google Reviews</a></li></ul></div>
+        <div><h5 class="mono">Hours</h5><ul><li>Every day</li><li>10 AM – 8 PM</li></ul></div>
       </div>
     </div>
-  </section>
-
-  <!-- MENU -->
-  <section class="menu" id="menu">
-    <div class="menu-head">
-      <h2>The menu</h2>
-      <p>Everything we offer, for women and men. Choose your services when you book and you'll see the price and time for your visit.</p>
+    <div class="mega" id="mega" aria-label="Trimy Tomees"></div>
+    <div class="foot-bottom mono">
+      <span>© 2026 Trimy Tomees, Udhampur</span>
+      <span class="credit"><img src="brand/studio-sm-mark.png" alt="" width="22" height="22"> Crafted by Studio SM</span>
+      <a href="#top" data-link>Back to top ↑</a>
     </div>
-    <div class="menu-body">
-      <div class="menu-tabs" role="tablist" id="menuTabs"></div>
-      <div class="menu-card">
-        <div class="menu-arch"><img id="menuImg" src="" alt=""></div>
-        <div class="menu-list" id="menuList" role="tabpanel" aria-live="polite"></div>
-      </div>
-    </div>
-  </section>
-
-  <!-- PAPER ROSE WALL: light follows your cursor -->
-  <section class="roses" id="roses">
-    <svg class="rosewall" id="rosewall" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
-      <defs>
-        <filter id="paper" x="0" y="0" width="100%" height="100%" color-interpolation-filters="sRGB">
-          <feColorMatrix in="SourceGraphic" type="matrix" values="0 0 0 0 0  0 0 0 0 0  0 0 0 0 0  .33 .33 .33 0 0" result="h"/>
-          <feGaussianBlur in="h" stdDeviation="1.4" result="hb"/>
-          <feDiffuseLighting in="hb" surfaceScale="7" diffuseConstant="1.25" lighting-color="#FFF6F8" result="lit">
-            <feDistantLight id="sun" azimuth="225" elevation="62"/>
-          </feDiffuseLighting>
-          <feColorMatrix in="lit" type="matrix" values="1.16 0 0 0 .03  0 1.08 0 0 0  0 0 1.1 0 .02  0 0 0 1 0"/>
-        </filter>
-      </defs>
-      <g filter="url(#paper)" id="roseGroup"></g>
-    </svg>
-    <div class="roses-copy">
-      <h2>Made for everyone who walks in</h2>
-      <ul class="promises">
-        <li><strong>Unisex, one roof.</strong> Brides, grooms, students and grandmothers, same care.</li>
-        <li><strong>Price first.</strong> You hear the cost before anything begins.</li>
-        <li><strong>Clean every time.</strong> Fresh towel and sterilised tools for each client.</li>
-        <li><strong>Honest advice.</strong> If your hair doesn't need a treatment, we'll say so.</li>
-      </ul>
-      <p class="roses-hint">Move across the wall to light the roses.</p>
-    </div>
-  </section>
-
-  <!-- SIGNATURE: line portrait draws itself -->
-  <section class="signature" id="signature">
-    <div class="sig-art">
-      <svg viewBox="0 0 300 400" id="portrait" aria-hidden="true">
-        <path class="ln" d="M190 395 C185 350 190 322 200 302 C228 270 240 205 222 152 C214 112 232 82 210 66 C190 51 160 61 165 86 C170 106 200 101 205 80 C210 60 182 44 158 58 C130 76 104 108 100 150 C98 165 96 175 92 186 C88 200 80 210 78 222 C82 226 88 227 92 229 C90 236 86 240 90 244 C86 249 88 254 94 257 C92 270 96 280 108 285 C125 291 135 302 138 330 C140 360 136 380 130 398"/>
-        <path class="ln" d="M104 168 C112 162 124 163 131 169"/>
-        <path class="ln" d="M107 182 C114 177 122 178 127 183"/>
-        <path class="ln" d="M150 112 C172 142 178 200 166 252 C160 278 168 300 182 316"/>
-        <path class="ln" d="M120 300 C150 330 210 335 250 320"/>
-        <circle class="ln dot" cx="132" cy="250" r="3"/>
-      </svg>
-    </div>
-    <div class="sig-copy">
-      <p class="script">Your signature look</p>
-      <h2>Bridal and occasion looks, planned with you</h2>
-      <p>A wedding look isn't one appointment. We start with a trial, plan skin and hair in the weeks before, and finish on the day with makeup that lasts until the last photo.</p>
-      <ol class="steps">
-        <li><b>Trial</b><span>About a month before. We try two looks on you.</span></li>
-        <li><b>Prep</b><span>Facials, hair care and mehendi booked around your dates.</span></li>
-        <li><b>The day</b><span>HD or airbrush makeup, draping and hair, done calmly.</span></li>
-      </ol>
-      <a class="btn" data-wa="Hi Trimy Tomees, I'd like to book a bridal trial." target="_blank" rel="noopener">Book a bridal trial</a>
-    </div>
-  </section>
-
-  <!-- VISIT -->
-  <section class="visit" id="visit">
-    <div class="visit-mark"><svg viewBox="0 0 400 300" aria-hidden="true"><use href="#tt"/></svg></div>
-    <h2>Book your chair</h2>
-    <p class="script big">Our luxury touch</p>
-    <p class="visit-copy">Send the service and a time on WhatsApp. We reply within the hour during opening hours.</p>
-    <div class="hero-ctas center">
-      <a class="btn" href="book.html">Book a visit</a>
-      <a class="btn btn-ghost" href="https://www.instagram.com/trimy_tomees/" target="_blank" rel="noopener">Instagram</a>
-      <a class="btn btn-ghost" href="https://www.google.com/maps/search/Trimy+Tomees+Udhampur" target="_blank" rel="noopener">Directions</a>
-    </div>
-    <dl class="facts">
-      <div><dt>Where</dt><dd>Udhampur, Jammu &amp; Kashmir</dd></div>
-      <div><dt>Open</dt><dd>Every day, 10am to 8pm</dd></div>
-      <div><dt>For</dt><dd>Women and men</dd></div>
-    </dl>
-  </section>
-</main>
-
-<footer class="foot">
-  <span>Trimy Tomees, luxury unisex salon</span>
-  <span class="script">Your Signature Look, Our Luxury Touch</span>
-  <span class="credit"><img src="brand/studio-sm-mark.png" alt="" width="28" height="28"> Crafted by <b>Studio SM</b></span>
+  </div>
 </footer>
+
+<a class="wa" id="waFab" href="#" target="_blank" rel="noopener" aria-label="Chat with Trimy Tomees on WhatsApp">
+  <svg viewBox="0 0 32 32"><path d="M16 3C9 3 3.3 8.6 3.3 15.6c0 2.2.6 4.4 1.7 6.3L3 29l7.3-1.9c1.8 1 3.8 1.5 5.8 1.5 7 0 12.7-5.7 12.7-12.6S23 3 16 3zm0 23.1c-1.9 0-3.7-.5-5.3-1.5l-.4-.2-4.3 1.1 1.2-4.2-.3-.4c-1.1-1.7-1.6-3.6-1.6-5.5 0-5.8 4.7-10.5 10.6-10.5 5.8 0 10.5 4.7 10.5 10.5S21.8 26.1 16 26.1zm5.8-7.9c-.3-.2-1.9-.9-2.2-1-.3-.1-.5-.2-.7.2-.2.3-.8 1-1 1.2-.2.2-.4.2-.7.1-.3-.2-1.3-.5-2.6-1.6-1-.9-1.6-1.9-1.8-2.2-.2-.3 0-.5.1-.7l.5-.6c.2-.2.2-.3.3-.6.1-.2 0-.4 0-.6l-1-2.4c-.3-.6-.5-.5-.7-.5h-.6c-.2 0-.6.1-.9.4-.3.3-1.2 1.1-1.2 2.8s1.2 3.2 1.4 3.5c.2.2 2.4 3.6 5.7 5 .8.4 1.4.6 1.9.7.8.3 1.5.2 2.1.1.6-.1 1.9-.8 2.2-1.5.3-.7.3-1.4.2-1.5-.1-.2-.3-.3-.6-.4z"/></svg>
+</a>
+</div>
+
+</main>
 
 <!-- Monogram: two overlapping didone T's (hand-built paths) -->
 <svg width="0" height="0" style="position:absolute" aria-hidden="true">
@@ -186,7 +420,8 @@
 <script src="../vendor/gsap.min.js"></script>
 <script src="../vendor/ScrollTrigger.min.js"></script>
 <script src="../vendor/lenis.min.js"></script>
-<script type="module" src="app.js?v=6"></script>
+<script type="module" src="app.js?v=8"></script>
+<script src="magazine.js?v=2" defer></script>
 <script src="pwa.js?v=1" defer></script>
 </body>
 </html>
