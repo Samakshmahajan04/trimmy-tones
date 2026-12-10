@@ -5,12 +5,18 @@
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>Book a visit · Trimy Tomees, Udhampur</title>
 <meta name="description" content="Book your visit to Trimy Tomees, luxury unisex salon in Udhampur. Choose your services, see your price and pick a time.">
-<meta name="theme-color" content="#FFF4F6">
+<meta name="theme-color" content="#F6D5DE">
 <link rel="icon" href="logo/trimy-tomees-monogram.svg" type="image/svg+xml">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="apple-touch-icon" href="app/apple-touch-icon.png">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="Trimy Tomees">
+<meta name="apple-mobile-web-app-status-bar-style" content="default">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Josefin+Sans:wght@200;300;400;600&family=Pinyon+Script&family=Figtree:wght@400;500;600&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="book.css?v=4">
+<link rel="stylesheet" href="book.css?v=5">
 </head>
 <body>
 
@@ -19,7 +25,10 @@
     <img src="logo/trimy-tomees-monogram.svg" alt="" width="40" height="30">
     <span>Trimy Tomees</span>
   </a>
-  <a href="index.html" class="bk-back">Back to the salon</a>
+  <span class="bk-right">
+    <button type="button" class="bk-install" data-install hidden>Install app</button>
+    <a href="index.html" class="bk-back">Back to the salon</a>
+  </span>
 </header>
 
 <main class="bk" id="app">
@@ -107,5 +116,6 @@
 </footer>
 
 <script type="module" src="booking/book.js?v=1"></script>
+<script src="pwa.js?v=1" defer></script>
 </body>
 </html>

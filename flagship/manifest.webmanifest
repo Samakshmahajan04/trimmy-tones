@@ -1,0 +1,23 @@
+{
+  "name": "Trimy Tomees",
+  "short_name": "Trimy Tomees",
+  "description": "Book your visit to Trimy Tomees, luxury unisex salon in Udhampur.",
+  "id": "./book.html",
+  "start_url": "./book.html?source=app",
+  "scope": "./",
+  "display": "standalone",
+  "orientation": "portrait",
+  "background_color": "#F6D5DE",
+  "theme_color": "#F6D5DE",
+  "lang": "en-IN",
+  "categories": ["lifestyle", "beauty"],
+  "icons": [
+    { "src": "app/icon-192.png", "sizes": "192x192", "type": "image/png", "purpose": "any" },
+    { "src": "app/icon-512.png", "sizes": "512x512", "type": "image/png", "purpose": "any" },
+    { "src": "app/icon-maskable-512.png", "sizes": "512x512", "type": "image/png", "purpose": "maskable" }
+  ],
+  "shortcuts": [
+    { "name": "Book a visit", "url": "./book.html?source=shortcut", "icons": [{ "src": "app/icon-192.png", "sizes": "192x192" }] },
+    { "name": "The salon", "url": "./index.html", "icons": [{ "src": "app/icon-192.png", "sizes": "192x192" }] }
+  ]
+}

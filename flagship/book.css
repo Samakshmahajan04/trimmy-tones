@@ -18,6 +18,13 @@ button,input,textarea{font:inherit;color:inherit}
 .bk-nav{display:flex;justify-content:space-between;align-items:center;padding:14px clamp(16px,4vw,44px);border-bottom:1px solid var(--line);background:var(--blush);position:sticky;top:0;z-index:30}
 .bk-brand{display:flex;align-items:center;gap:10px;text-decoration:none;font-family:var(--display);font-weight:400;letter-spacing:.08em}
 .bk-back{font-size:.9rem;color:var(--mute)}
+.bk-right{display:flex;align-items:center;gap:16px}
+.bk-install{border:1px solid var(--deep);color:var(--deep);background:#fff;border-radius:999px;padding:.4rem .95rem;font-size:.85rem;font-weight:600;cursor:pointer}
+.bk-install:hover{background:var(--deep);color:#fff}
+.install-tip{position:fixed;left:12px;right:12px;bottom:12px;z-index:60;background:#fff;border-radius:20px;padding:18px 20px;box-shadow:0 20px 60px -20px rgba(67,32,46,.5);border:1px solid var(--line)}
+.install-tip ol{margin:8px 0 12px 1.2em;color:var(--mute);font-size:.92rem}
+.install-tip button{border:0;background:var(--deep);color:#fff;border-radius:999px;padding:.55rem 1.2rem;font-weight:600;cursor:pointer}
+@media (display-mode: standalone){.bk-nav{padding-top:max(14px,env(safe-area-inset-top))}}
 .bk-back:hover{color:var(--deep)}
 
 /* layout */
