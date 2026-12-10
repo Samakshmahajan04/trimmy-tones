@@ -106,7 +106,15 @@ button,input,textarea{font:inherit;color:inherit}
 .opt{color:var(--mute);font-weight:400}
 .details .check{flex-direction:row;align-items:center;gap:10px;font-weight:400}
 .check input{width:18px;height:18px;accent-color:var(--deep)}
-.pay{color:var(--mute);font-size:.9rem}
+.wa-note{color:var(--mute);font-size:.9rem}
+.paychoice{border:0;display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.paychoice legend{font-size:.9rem;font-weight:500;margin-bottom:8px}
+.payopt{flex-direction:row !important;align-items:flex-start;gap:10px !important;border:1px solid var(--line);background:#fff;border-radius:14px;padding:12px 14px;cursor:pointer}
+.payopt:has(input:checked){border-color:var(--deep);box-shadow:inset 0 0 0 1px var(--deep)}
+.payopt input{accent-color:var(--deep);margin-top:3px}
+.payopt strong{display:block;font-weight:600}
+.payopt small{display:block;color:var(--mute);font-weight:400}
+.payopt.is-off{opacity:.55;cursor:not-allowed}
 .err{color:var(--deep);font-weight:500;min-height:1.2em}
 [aria-invalid="true"]{border-color:var(--deep) !important}
 
@@ -143,6 +151,17 @@ button,input,textarea{font:inherit;color:inherit}
 /* confirmation */
 .done{flex:1;padding:clamp(40px,8vw,90px) clamp(16px,4vw,44px)}
 .done-inner{max-width:560px;margin:0 auto;text-align:center}
+.tick{width:96px;height:96px;margin:0 auto 6px;display:block}
+.tick-ring{fill:none;stroke:var(--deep);stroke-width:4;stroke-dasharray:327;stroke-dashoffset:327;transform:rotate(-90deg);transform-origin:center;animation:ring .7s cubic-bezier(.65,0,.35,1) forwards}
+.tick-mark{fill:none;stroke:var(--deep);stroke-width:6;stroke-linecap:round;stroke-linejoin:round;stroke-dasharray:80;stroke-dashoffset:80;animation:mark .45s cubic-bezier(.65,0,.35,1) .6s forwards}
+.tick{animation:pop .35s ease 1.05s}
+@keyframes ring{to{stroke-dashoffset:0}}
+@keyframes mark{to{stroke-dashoffset:0}}
+@keyframes pop{50%{transform:scale(1.08)}}
+.done-sub{color:var(--mute);margin-bottom:14px}
+.paybadge{margin-top:12px;border-radius:12px;padding:.6rem .9rem;background:var(--blush);color:var(--ink);font-weight:500;font-size:.92rem}
+.paybadge.is-paid{background:#E7F3EA;color:#1E5B33}
+.wa-sent{color:var(--mute);font-size:.92rem;margin:-6px 0 18px}
 .done h1{font-family:var(--display);font-weight:300;font-size:clamp(2.2rem,5vw,3.2rem);line-height:1.05;margin:.2em 0 .4em}
 .done .ref{display:inline-block;font-variant-numeric:tabular-nums;letter-spacing:.06em;border:1px solid var(--line);border-radius:999px;padding:.35rem 1rem;background:#fff;margin-bottom:22px}
 .ticket{background:#fff;border-radius:22px;padding:20px 22px;text-align:left;box-shadow:0 30px 60px -40px rgba(67,32,46,.4);margin-bottom:22px}
@@ -168,5 +187,6 @@ button,input,textarea{font:inherit;color:inherit}
   .card.open .card-body{display:block}
   .card-kicker{font-size:1.6rem}
   .details{grid-template-columns:1fr}
+  .paychoice{grid-template-columns:1fr}
 }
-@media (prefers-reduced-motion: reduce){*{transition:none !important}}
+@media (prefers-reduced-motion: reduce){*{transition:none !important;animation:none !important}.tick-ring,.tick-mark{stroke-dashoffset:0}}

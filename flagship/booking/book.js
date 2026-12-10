@@ -216,7 +216,7 @@ $('#book').addEventListener('click', () => {
   const items = chosen();
   const booking = {
     id, date: state.date, status: 'booked', created: new Date().toISOString(), source: 'website',
-    name, phone, notes: f.notes.value.trim(), optin: f.optin.checked,
+    name, phone, notes: f.notes.value.trim(), optin: true, payment: { mode: f.pay.value, status: f.pay.value === 'online' ? 'paid' : 'due' },
     items: items.map(i => ({ id: i.id, name: i.name, variant: i.variantLabel, price: i.price, from: !!(i.from || i.unit), dur: i.dur })),
     segments: plan, start: plan[0].start, end: plan[plan.length - 1].end,
   };
@@ -231,15 +231,17 @@ function showDone(b) {
     const s = b.segments.find(x => x.item === i.id);
     return `<li><span>${esc(i.name)}${i.variant ? `, ${esc(i.variant)} wax` : ''}<small>${label12(s.start)} · ${fmtDur(i.dur)} · ${esc(STAFF_BY_ID.get(s.staff).name)}</small></span><span>${i.from ? 'from ' : ''}${rupees(i.price)}</span></li>`;
   }).join('');
-  const msg = [`New booking ${b.id}`, `${b.name}, +91 ${b.phone}`, when, ...b.items.map(i => `- ${i.name}${i.variant ? ` (${i.variant})` : ''}`), `Total: ${anyFrom ? 'from ' : ''}${rupees(sum)}`, b.notes && `Note: ${b.notes}`].filter(Boolean).join('\n');
+  const paid = b.payment?.mode === 'online';
   $('#done').innerHTML = `<div class="done-inner">
-    <p class="script">See you soon, ${esc(b.name.split(' ')[0])}</p>
+    <svg class="tick" viewBox="0 0 120 120" aria-hidden="true"><circle class="tick-ring" cx="60" cy="60" r="52"/><path class="tick-mark" d="M38 62 l15 15 l30 -34"/></svg>
     <h1>Your visit is booked</h1>
+    <p class="done-sub">${esc(b.name.split(' ')[0])}, the salon has your booking.</p>
     <p class="ref">Booking ${esc(b.id)}</p>
     <div class="ticket"><p style="font-weight:600;margin-bottom:6px">${esc(when)}</p><ul>${lines}</ul>
-      <div class="tot"><span>Total, pay at the salon</span><span>${anyFrom ? 'from ' : ''}${rupees(sum)}</span></div></div>
+      <div class="tot"><span>Total</span><span>${anyFrom ? 'from ' : ''}${rupees(sum)}</span></div>
+      <p class="paybadge ${paid ? 'is-paid' : ''}">${paid ? 'Paid online' : 'Pay at the salon: cash, UPI or card'}</p></div>
+    <p class="wa-sent">Confirmation and reminders will come on WhatsApp to +91 ${esc(b.phone.slice(0, 5) + ' ' + b.phone.slice(5))}.</p>
     <div class="actions">
-      <a href="https://wa.me/${SETTINGS.whatsapp}?text=${encodeURIComponent(msg)}" target="_blank" rel="noopener">Send to the salon on WhatsApp</a>
       <button type="button" class="ghost" id="ics">Add to calendar</button>
       <a class="ghost" href="https://www.google.com/maps/search/?api=1&query=${encodeURIComponent('Trimy Tomees, ' + SETTINGS.address)}" target="_blank" rel="noopener">Get directions</a>
     </div>

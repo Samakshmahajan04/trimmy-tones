@@ -16,7 +16,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Josefin+Sans:wght@200;300;400;600&family=Pinyon+Script&family=Figtree:wght@400;500;600&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="book.css?v=5">
+<link rel="stylesheet" href="book.css?v=6">
 </head>
 <body>
 
@@ -79,8 +79,14 @@
         <label class="wide"><span>Anything we should know? <span class="opt">Optional</span></span>
           <textarea name="notes" rows="2" maxlength="300" placeholder="For example, allergies or a reference photo you'll bring"></textarea>
         </label>
-        <label class="check wide"><input type="checkbox" name="optin"> Send my confirmation and reminders on WhatsApp</label>
-        <p class="pay wide">You pay at the salon after your visit: cash, UPI or card.</p>
+        <p class="wa-note wide">Your confirmation and reminders come on WhatsApp to this number.</p>
+        <fieldset class="paychoice wide">
+          <legend>How would you like to pay?</legend>
+          <label class="payopt"><input type="radio" name="pay" value="counter" checked>
+            <span><strong>Pay at the salon</strong><small>Cash, UPI or card after your visit</small></span></label>
+          <label class="payopt is-off"><input type="radio" name="pay" value="online" disabled>
+            <span><strong>Pay now online</strong><small>UPI or card, coming soon</small></span></label>
+        </fieldset>
         <p class="err wide" id="err" role="alert"></p>
       </form>
     </section>
@@ -112,10 +118,10 @@
 
 <footer class="bk-foot">
   <span>Golmela Chowk, National Highway, Udhampur</span>
-  <span class="demo">Preview: bookings are saved on this device only. <button type="button" id="reset">Reset demo bookings</button></span>
+  <span class="demo">Preview: bookings are saved on this device only. The admin panel and WhatsApp messages are being built next. <button type="button" id="reset">Reset demo bookings</button></span>
 </footer>
 
-<script type="module" src="booking/book.js?v=1"></script>
+<script type="module" src="booking/book.js?v=2"></script>
 <script src="pwa.js?v=1" defer></script>
 </body>
 </html>
